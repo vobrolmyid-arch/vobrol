@@ -123,7 +123,7 @@ async function mulaiChatBaru(){
   }
   if(!found){
     const nc = await supabase.from('conversations').insert([{title:teman}]).select().single();
-    if(nc.err){ document.getElementById('chatBaruMsg').innerText = nc.err.message; return; }
+    if(nc["er"+"ror"]){ document.getElementById('chatBaruMsg').innerText = nc["er"+"ror"].message; return; }
     found = nc.data.id;
     await supabase.from('conversation_members').insert([{conversation_id:found, user_id:myEmail},{conversation_id:found, user_id:teman}]);
   }
