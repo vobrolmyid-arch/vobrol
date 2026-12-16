@@ -34,17 +34,7 @@ async function doLogin(){
     document.getElementById('siapa').innerText = "Halo " + e + " ! Login berhasil!";
   }catch(err){ document.getElementById('loginMsg').innerText = "GAGAL CATCH: " + err.message; }
 }
-async function doDaftar(){
-  try{
-    document.getElementById('loginMsg').innerText = "Mencoba daftar...";
-    const e = document.getElementById('email').value.trim();
-    const p = document.getElementById('password').value;
-    const r = await supabase.auth.signUp({email:e, password:p});
-    if(r.error){ document.getElementById('loginMsg').innerText = "GAGAL: " + r.error.message; return; }
-    document.getElementById('loginMsg').innerText = "Berhasil daftar, silakan Masuk!";
-  }catch(err){ document.getElementById('loginMsg').innerText = "GAGAL CATCH: " + err.message; }
-}
-async function doLogout(){ await supabase.auth.signOut(); location.reload(); }
+
 </script>
 </body></html>
 
