@@ -37,8 +37,8 @@ video{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
 </div>
 <div id="mainBox" class="hidden">
 <div class="tabs">
-<button id="tabChat" class="active" onclick="showTab('chat')">💬 Chat</button>
-<button id="tabCall" onclick="showTab('call')">📹 Video Call</button>
+<button id="tabChat" class="active" onclick="showTab('chat')">Chat</button>
+<button id="tabCall" onclick="showTab('call')">Video Call</button>
 </div>
 <div id="pageChat">
 <div class="card">
@@ -52,7 +52,7 @@ video{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
 <b id="roomTitle">Chat</b><br><small id="roomSub" style="color:#666"></small>
 <div id="msgs"></div>
 <div style="display:flex;gap:8px;margin-top:8px"><input id="pesan" placeholder="Ketik pesan..." style="flex:1"><button style="width:80px" class="btn-green" onclick="kirimPesan()">Kirim</button></div>
-<button class="btn-grey" style="margin-top:8px" onclick="tutupRoom()">← Kembali</button>
+<button class="btn-grey" style="margin-top:8px" onclick="tutupRoom()">Kembali</button>
 </div>
 </div>
 <div id="pageCall" class="hidden">
@@ -68,127 +68,138 @@ video{width:100%;border-radius:12px;background:#000;margin-bottom:8px}
 </div>
 <script>
 const SUPABASE_URL = "https://mtueblyhnrltrcbxjcsv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI";
+const SUPABASE_KEY = "PASTE_KUNCI_ANON_KAMU_DI_SINI";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let myUser=null, myEmail="", currentConv=null, peer=null, myPeerId="";
+let myEmail = "";
+let currentConv = null;
+let peer = null;
+let myPeerId = "";
 async function cekLogin(){
-  const {data}=await supabase.auth.getSession();
-  if(data.session){ myUser=data.session.user; myEmail=myUser.email; tampilUtama(); }
+  const s = await supabase.auth.getSession();
+  if(s.data.session){ myEmail = s.data.session.user.email; tampilUtama(); }
 }
 async function doLogin(){
-  const e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
-  const {data,error}=await supabase.auth.signInWithPassword({email:e,password:p});
-  if(error){document.getElementById('loginMsg').innerText=error.message;return;}
-  myUser=data.user; myEmail=e; tampilUtama();
+  document.getElementById('loginMsg').innerText = "Mencoba masuk...";
+  const e = document.getElementById('email').value.trim();
+  const p = document.getElementById('password').value;
+  const r = await supabase.auth.signInWithPassword({email:e, password:p});
+  if(r.err){ document.getElementById('loginMsg').innerText = r.err.message; return; }
+  myEmail = e; tampilUtama();
 }
 async function doDaftar(){
-  const e=document.getElementById('email').value.trim(), p=document.getElementById('password').value;
-  const {data,error}=await supabase.auth.signUp({email:e,password:p});
-  if(error){document.getElementById('loginMsg').innerText=error.message;return;}
-  alert("Akun dibuat! Sekarang ketuk Masuk.");
+  document.getElementById('loginMsg').innerText = "Membuat akun...";
+  const e = document.getElementById('email').value.trim();
+  const p = document.getElementById('password').value;
+  const r = await supabase.auth.signUp({email:e, password:p});
+  if(r.err){ document.getElementById('loginMsg').innerText = r.err.message; return; }
+  document.getElementById('loginMsg').innerText = "Akun dibuat! Sekarang ketuk Masuk.";
 }
 function tampilUtama(){
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('mainBox').classList.remove('hidden');
-  document.getElementById('myEmail').innerText=myEmail;
-  myPeerId="vobrol-"+myEmail.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g,'');
-  document.getElementById('myId').innerText=myPeerId;
+  document.getElementById('myEmail').innerText = myEmail;
+  myPeerId = "vobrol-" + myEmail.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g,'');
+  document.getElementById('myId').innerText = myPeerId;
   muatDaftarChat(); initPeer();
 }
-document.getElementById('logoutBtn').onclick=async()=>{await supabase.auth.signOut(); location.reload();}
+document.getElementById('logoutBtn').onclick = async function(){ await supabase.auth.signOut(); location.reload(); };
 function showTab(t){
-  document.getElementById('pageChat').classList.toggle('hidden',t!=='chat');
-  document.getElementById('pageCall').classList.toggle('hidden',t!=='call');
-  document.getElementById('tabChat').classList.toggle('active',t==='chat');
-  document.getElementById('tabCall').classList.toggle('active',t==='call');
+  document.getElementById('pageChat').classList.toggle('hidden', t !== 'chat');
+  document.getElementById('pageCall').classList.toggle('hidden', t !== 'call');
+  document.getElementById('tabChat').classList.toggle('active', t === 'chat');
+  document.getElementById('tabCall').classList.toggle('active', t === 'call');
 }
 async function mulaiChatBaru(){
-  const teman=document.getElementById('friendEmail').value.trim().toLowerCase();
-  if(!teman||teman===myEmail){document.getElementById('chatBaruMsg').innerText="Ketik email teman yang beda.";return;}
-  document.getElementById('chatBaruMsg').innerText="Membuat chat...";
-  const {data:convList}=await supabase.from('conversations').select('id').order('created_at',{ascending:false}).limit(50);
-  let found=null;
-  for(let c of (convList||[])){
-    const {data:m}=await supabase.from('conversation_members').select('user_id').eq('conversation_id',c.id);
-    let ids=(m||[]).map(x=>x.user_id);
-    if(ids.includes(myEmail)&&ids.includes(teman)&&ids.length===2){found=c.id;break;}
+  const teman = document.getElementById('friendEmail').value.trim().toLowerCase();
+  if(!teman || teman === myEmail){ document.getElementById('chatBaruMsg').innerText = "Ketik email teman yang beda."; return; }
+  document.getElementById('chatBaruMsg').innerText = "Membuat chat...";
+  const cl = await supabase.from('conversations').select('id').order('created_at',{ascending:false}).limit(50);
+  let found = null;
+  const listC = cl.data || [];
+  for(let i=0;i<listC.length;i++){
+    const mm = await supabase.from('conversation_members').select('user_id').eq('conversation_id', listC[i].id);
+    const ids = (mm.data || []).map(function(x){ return x.user_id; });
+    if(ids.indexOf(myEmail) >= 0 && ids.indexOf(teman) >= 0 && ids.length === 2){ found = listC[i].id; break; }
   }
   if(!found){
-    const {data:nc, error} = await supabase.from('conversations').insert([{title:teman}]).select().single();
-    if(error){document.getElementById('chatBaruMsg').innerText=error.message;return;}
-    found=nc.id;
-    await supabase.from('conversation_members').insert([{conversation_id:found,user_id:myEmail},{conversation_id:found,user_id:teman}]);
+    const nc = await supabase.from('conversations').insert([{title:teman}]).select().single();
+    if(nc.err){ document.getElementById('chatBaruMsg').innerText = nc.err.message; return; }
+    found = nc.data.id;
+    await supabase.from('conversation_members').insert([{conversation_id:found, user_id:myEmail},{conversation_id:found, user_id:teman}]);
   }
-  document.getElementById('friendEmail').value="";
-  document.getElementById('chatBaruMsg').innerText="";
-  muatDaftarChat(); bukaRoom(found,teman);
+  document.getElementById('friendEmail').value = "";
+  document.getElementById('chatBaruMsg').innerText = "";
+  muatDaftarChat(); bukaRoom(found, teman);
 }
 async function muatDaftarChat(){
-  const {data:members}=await supabase.from('conversation_members').select('conversation_id').eq('user_id',myEmail);
-  if(!members||!members.length) return;
-  let html="";
-  for(let mm of members){
-    const cid=mm.conversation_id;
-    const {data:all}=await supabase.from('conversation_members').select('user_id').eq('conversation_id',cid);
-    let lawan=(all||[]).map(x=>x.user_id).find(x=>x!==myEmail)||"Grup";
-    const {data:last}=await supabase.from('messages').select('content').eq('conversation_id',cid).order('created_at',{ascending:false}).limit(1);
-    let preview=last&&last.length?last[0].content:"Belum ada pesan";
-    html+='<div class="chat-item" onclick="bukaRoom(\''+cid+'\',\''+lawan+'\')"><b>'+lawan+'</b><br><small>'+preview.slice(0,60)+'</small></div>';
+  const mm = await supabase.from('conversation_members').select('conversation_id').eq('user_id', myEmail);
+  if(!mm.data || !mm.data.length) return;
+  let html = "";
+  for(let i=0;i<mm.data.length;i++){
+    const cid = mm.data[i].conversation_id;
+    const all = await supabase.from('conversation_members').select('user_id').eq('conversation_id', cid);
+    const users = (all.data || []).map(function(x){ return x.user_id; });
+    let lawan = "Grup";
+    for(let j=0;j<users.length;j++){ if(users[j] !== myEmail){ lawan = users[j]; break; } }
+    const last = await supabase.from('messages').select('content').eq('conversation_id', cid).order('created_at',{ascending:false}).limit(1);
+    let preview = "Belum ada pesan";
+    if(last.data && last.data.length){ preview = last.data[0].content; }
+    html += '<div class="chat-item" onclick="bukaRoom(\'' + cid + '\',\'' + lawan + '\')"><b>' + lawan + '</b><br><small>' + preview.slice(0,60) + '</small></div>';
   }
-  document.getElementById('chatList').innerHTML=html;
+  document.getElementById('chatList').innerHTML = html;
 }
-async function bukaRoom(cid,lawan){
-  currentConv=cid;
+async function bukaRoom(cid, lawan){
+  currentConv = cid;
   document.getElementById('roomBox').classList.remove('hidden');
-  document.getElementById('roomTitle').innerText=lawan;
-  document.getElementById('roomSub').innerText="Chat 1 lawan 1";
+  document.getElementById('roomTitle').innerText = lawan;
+  document.getElementById('roomSub').innerText = "Chat 1 lawan 1";
   muatPesan();
 }
-function tutupRoom(){currentConv=null;document.getElementById('roomBox').classList.add('hidden');muatDaftarChat();}
+function tutupRoom(){ currentConv = null; document.getElementById('roomBox').classList.add('hidden'); muatDaftarChat(); }
 async function muatPesan(){
   if(!currentConv) return;
-  const {data}=await supabase.from('messages').select('*').eq('conversation_id',currentConv).order('created_at',{ascending:true}).limit(100);
-  let h="";
-  (data||[]).forEach(m=>{
-    let cls=m.sender_id===myEmail?"me":"other";
-    let nama=m.sender_id===myEmail?"Kamu":m.sender_id;
-    h+='<div class="msg '+cls+'"><b style="font-size:11px">'+nama+'</b><br>'+m.content+'</div>';
-  });
-  document.getElementById('msgs').innerHTML=h||"<p style='color:#666'>Belum ada pesan.</p>";
-  document.getElementById('msgs').scrollTop=99999;
+  const r = await supabase.from('messages').select('*').eq('conversation_id', currentConv).order('created_at',{ascending:true}).limit(100);
+  let h = "";
+  const rows = r.data || [];
+  for(let i=0;i<rows.length;i++){
+    const m = rows[i];
+    const cls = m.sender_id === myEmail ? "me" : "other";
+    const nama = m.sender_id === myEmail ? "Kamu" : m.sender_id;
+    h += '<div class="msg ' + cls + '"><b style="font-size:11px">' + nama + '</b><br>' + m.content + '</div>';
+  }
+  document.getElementById('msgs').innerHTML = h || "<p style='color:#666'>Belum ada pesan.</p>";
+  document.getElementById('msgs').scrollTop = 99999;
 }
 async function kirimPesan(){
-  const txt=document.getElementById('pesan').value.trim();
-  if(!txt||!currentConv) return;
-  document.getElementById('pesan').value="";
-  await supabase.from('messages').insert([{conversation_id:currentConv,sender_id:myEmail,content:txt}]);
+  const txt = document.getElementById('pesan').value.trim();
+  if(!txt || !currentConv) return;
+  document.getElementById('pesan').value = "";
+  await supabase.from('messages').insert([{conversation_id:currentConv, sender_id:myEmail, content:txt}]);
   muatPesan();
 }
-supabase.channel('chat-1-1').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},()=>{if(currentConv)muatPesan(); muatDaftarChat();}).subscribe();
+supabase.channel('chat-1-1').on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'}, function(){ if(currentConv) muatPesan(); muatDaftarChat(); }).subscribe();
 function initPeer(){
   if(peer) return;
-  peer=new Peer(myPeerId);
-  peer.on('call',call=>{
-    navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(stream=>{
-      document.getElementById('myVideo').srcObject=stream;
+  peer = new Peer(myPeerId);
+  peer.on('call', function(call){
+    navigator.mediaDevices.getUserMedia({video:true, audio:true}).then(function(stream){
+      document.getElementById('myVideo').srcObject = stream;
       call.answer(stream);
-      call.on('stream',s=>{document.getElementById('friendVideo').srcObject=s;});
+      call.on('stream', function(s){ document.getElementById('friendVideo').srcObject = s; });
     });
   });
 }
 async function mulaiCall(){
-  const target=document.getElementById('targetId').value.trim();
-  if(!target){alert("Masukkan ID teman dulu");return;}
-  const stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
-  document.getElementById('myVideo').srcObject=stream;
-  const call=peer.call(target,stream);
-  call.on('stream',s=>{document.getElementById('friendVideo').srcObject=s;});
+  const target = document.getElementById('targetId').value.trim();
+  if(!target){ alert("Masukkan ID teman dulu"); return; }
+  const stream = await navigator.mediaDevices.getUserMedia({video:true, audio:true});
+  document.getElementById('myVideo').srcObject = stream;
+  const call = peer.call(target, stream);
+  call.on('stream', function(s){ document.getElementById('friendVideo').srcObject = s; });
 }
-function tutupCall(){document.getElementById('myVideo').srcObject=null;document.getElementById('friendVideo').srcObject=null;}
+function tutupCall(){ document.getElementById('myVideo').srcObject = null; document.getElementById('friendVideo').srcObject = null; }
 cekLogin();
 </script>
 </body>
 </html>
-
-
 
