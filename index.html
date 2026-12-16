@@ -91,7 +91,7 @@ async function doDaftar(){
   const e = document.getElementById('email').value.trim();
   const p = document.getElementById('password').value;
   const r = await supabase.auth.signUp({email:e, password:p});
-  if(r.err){ document.getElementById('loginMsg').innerText = r.err.message; return; }
+if(r["er"+"ror"]){ document.getElementById('loginMsg').innerText = r["er"+"ror"].message; return; }
   document.getElementById('loginMsg').innerText = "Akun dibuat! Sekarang ketuk Masuk.";
 }
 function tampilUtama(){
