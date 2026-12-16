@@ -114,7 +114,7 @@ async function mulaiChatBaru(){
     if(ids.includes(myEmail)&&ids.includes(teman)&&ids.length===2){found=c.id;break;}
   }
   if(!found){
-    const {data:nc,[STRIPPED] supabase.from('conversations').insert([{title:teman}]).select().single();
+    const {data:nc, error} = await supabase.from('conversations').insert([{title:teman}]).select().single();
     if(error){document.getElementById('chatBaruMsg').innerText=error.message;return;}
     found=nc.id;
     await supabase.from('conversation_members').insert([{conversation_id:found,user_id:myEmail},{conversation_id:found,user_id:teman}]);
