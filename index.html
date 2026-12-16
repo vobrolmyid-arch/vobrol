@@ -1,22 +1,53 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vobrol - Chat Call Video Call</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>body{margin:0;font-family:system-ui,Arial;color:#1A365D}
 .top{background:#D32F2F;color:#fff;text-align:center;padding:10px;font-weight:700}
-.wrap{max-width:800px;margin:0 auto;padding:30px 18px}
-h1{font-size:36px;line-height:1.1}h1 span{color:#1295E0}
+.wrap{max-width:800px;margin:0 auto;padding:20px 16px}
+h1{font-size:32px;line-height:1.1}h1 span{color:#1295E0}
 p{color:#5A6B7F;line-height:1.6}
-.btn{display:inline-block;background:#1295E0;color:#fff;padding:14px 20px;border-radius:12px;font-weight:800;text-decoration:none}
-.card{border:1px solid #E2E8F0;border-radius:14px;padding:16px;margin:10px 0}
+.card{border:1px solid #E2E8F0;border-radius:14px;padding:14px;margin:10px 0}
+input,button{padding:12px;border-radius:10px;border:1px solid #CBD5E0;font-size:16px}
+button{background:#1295E0;color:#fff;border:0;font-weight:800}
+#chat{height:260px;overflow:auto;border:1px solid #E2E8F0;border-radius:12px;padding:10px;background:#F8FAFC}
+.msg{margin:6px 0}.msg b{color:#1A365D}
 </style></head><body>
 <div class="top">Karya Anak Bangsa - Buatan Indonesia</div>
 <div class="wrap">
 <h1>Ngobrol Lebih Dekat,<br><span>Di Mana Pun.</span></h1>
-<p>Vobrol - Chat, Call, dan Video Call dalam satu web app. Cepat, jernih, gratis untuk semua orang. Buka di: <b>vobrol.my.id</b></p>
-<a class="btn" href="#install">Install di Android</a>
-<div class="card"><b>Chat</b><p>Chat 1 lawan 1 dan grup, cepat dan ringan.</p></div>
+<p>Vobrol - Chat, Call, dan Video Call. Buka di: <b>vobrol.my.id</b></p>
+<div class="card"><b>💬 Chat Vobrol - Live</b><p style="font-size:13px">Coba kirim pesan di bawah. Pesan tersimpan di Supabase.</p>
+<div id="chat">Memuat chat...</div><br>
+<input id="nama" placeholder="Nama kamu" style="width:32%">
+<input id="pesan" placeholder="Tulis pesan..." style="width:48%">
+<button onclick="kirim()">Kirim</button>
+<p id="status" style="font-size:13px"></p></div>
 <div class="card"><b>Call</b><p>Suara jernih untuk keluarga dan kerja.</p></div>
 <div class="card"><b>Video Call</b><p>Tatap muka walau jauh, langsung dari browser.</p></div>
-<div class="card" id="install"><b>Install di Android - Tanpa Play Store</b><p>1. Buka vobrol.my.id di Chrome HP<br>2. Ketuk titik tiga - Tambahkan ke Layar Utama<br>3. Ketuk Install</p><p>Tanpa APK. Tanpa Sumber Tidak Dikenal.</p></div>
-<p style="text-align:center;font-size:13px">© Vobrol - Karya Anak Bangsa - vobrol.my.id</p>
-</div></body></html>
+<div class="card"><b>Install di Android - Tanpa 【entity-Play Store¦canonical_name=Play Store】</b><p>1. Buka vobrol.my.id di Chrome HP<br>2. Titik tiga - Tambahkan ke Layar Utama<br>3. Install</p></div>
+<p style="text-align:center;font-size:13px">© Vobrol - vobrol.my.id</p>
+</div>
+<script>
+const SUPA_URL="https://mtueblyhnrltrcbxjcsv.supabase.co";
+const SUPA_KEY="sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI";
+const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+async function load(){
+  const {data,error}=await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(20);
+  const box=document.getElementById('chat');
+  if(error){box.innerHTML='Gagal load: '+error.message;return;}
+  if(!data||!data.length){box.innerHTML='Belum ada pesan. Jadi yang pertama kirim!';return;}
+  box.innerHTML=data.reverse().map(m=>'<div class="msg"><b>'+(m.sender_id||'Anon').slice(0,12)+':</b> '+(m.body||'')).join('');
+}
+async function kirim(){
+  const nama=document.getElementById('nama').value.trim()||'Anon';
+  const pesan=document.getElementById('pesan').value.trim();
+  const st=document.getElementById('status');
+  if(!pesan){st.textContent='Tulis pesan dulu ya.';return;}
+  st.textContent='Mengirim...';
+  const {error}=await sb.from('messages').insert([{sender_id:nama,body:pesan}]);
+  if(error){st.textContent='Gagal: '+error.message;return;}
+  document.getElementById('pesan').value=''; st.textContent='Terkirim!'; load();
+}
+load(); setInterval(load,5000);
+</script></body></html>
