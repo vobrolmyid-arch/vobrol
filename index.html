@@ -79,6 +79,8 @@ async function cekLogin(){
   if(s.data.session){ myEmail = s.data.session.user.email; tampilUtama(); }
 }
 async function doLogin(){
+  alert("TOMBOL KEPIJAK!");
+
   try{
     document.getElementById('loginMsg').innerText = "Mencoba masuk...";
     const e = document.getElementById('email').value.trim();
