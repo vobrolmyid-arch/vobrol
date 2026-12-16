@@ -1,0 +1,9 @@
+{
+  "name": "Vobrol",
+  "short_name": "Vobrol",
+  "description": "Chat • Call • Video Call — Karya Anak Bangsa",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1295E0"
+}
