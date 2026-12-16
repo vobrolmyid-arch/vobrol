@@ -2,8 +2,7 @@
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vobrol</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<style>body{font-family:sans-serif;margin:0;background:#f0f2f5}.top{background:#075e54;color:#fff;padding:12px}.wrap{padding:12px}.card{background:#fff;padding:14px;border-radius:10px}.hidden{display:none}input{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}button{padding:10px;width:100%;margin:6px 0}.btn-green{background:#25d366;border:0;color:#fff}.btn-grey{background:#ddd;border:0}#chatBox{height:280px;overflow:auto;background:#ece5dd;padding:8px;border-radius:8px}#chatBox div{background:#fff;padding:6px;margin:4px 0;border-radius:6px}video{width:100%;background:#000;border-radius:8px}</style>
+<style>body{font-family:sans-serif;margin:0;background:#f0f2f5}.top{background:#075e54;color:#fff;padding:12px}.wrap{padding:12px}.card{background:#fff;padding:14px;border-radius:10px}input{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}button{padding:10px;width:100%;margin:6px 0}.btn-green{background:#25d366;border:0;color:#fff}.btn-grey{background:#ddd;border:0}</style>
 </head>
 <body>
 <div class="top"><b>Vobrol</b><br><small>Karya Anak Bangsa - Ngobrol Lebih Dekat</small></div>
@@ -14,18 +13,12 @@
 <button class="btn-green" onclick="doLogin()">Masuk</button>
 <button class="btn-grey" onclick="doDaftar()">Daftar Akun Baru</button>
 <p id="loginMsg" style="color:red"></p></div>
-<div id="mainBox" class="hidden">
-<div><button onclick="showTab('chat')">Chat</button><button onclick="showTab('call')">Video Call</button><button onclick="doLogout()">Keluar</button></div>
-<div id="tabChat"><h3>Chat 1-1</h3><div id="chatList"></div>
-<input id="temanEmail" placeholder="Email teman"><button class="btn-green" onclick="mulaiChatBaru()">Chat Baru</button>
-<div id="chatBox"></div><input id="pesanInput" placeholder="Tulis pesan..."><button class="btn-green" onclick="kirimPesan()">Kirim</button></div>
-<div id="tabCall" class="hidden"><h3>Video Call</h3><p>ID Kamu: <b id="myId"></b></p><input id="temanId" placeholder="ID teman (vobrol-...)"><button class="btn-green" onclick="panggil()">Panggil</button><button class="btn-grey" onclick="tutupCall()">Tutup</button><video id="myVideo" autoplay muted playsinline></video><video id="temanVideo" autoplay playsinline></video></div>
-</div></div>
+<div id="mainBox" style="display:none" class="card"><h2>BERHASIL MASUK!</h2><p id="siapa"></p><button class="btn-grey" onclick="doLogout()">Keluar</button></div>
+</div>
 <script>
 const SUPABASE_URL = "https://mtueblyhnrltrcbxjcsv.supabase.co";
 const SUPABASE_KEY = "sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI";
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let myEmail = "", chatAktif = null, peer = null, callAktif = null, streamLokal = null;
 async function doLogin(){
   try{
     document.getElementById('loginMsg').innerText = "Mencoba masuk...";
@@ -34,7 +27,9 @@ async function doLogin(){
     const r = await supabase.auth.signInWithPassword({email:e, password:p});
     if(r.error){ document.getElementById('loginMsg').innerText = "GAGAL: " + r.error.message; return; }
     if(!r.data || !r.data.user){ document.getElementById('loginMsg').innerText = "GAGAL: tidak ada user"; return; }
-    myEmail = e; tampilUtama();
+    document.getElementById('loginBox').style.display = "none";
+    document.getElementById('mainBox').style.display = "block";
+    document.getElementById('siapa').innerText = "Halo " + e + " ! Login berhasil!";
   }catch(err){ document.getElementById('loginMsg').innerText = "GAGAL CATCH: " + err.message; }
 }
 async function doDaftar(){
@@ -48,78 +43,7 @@ async function doDaftar(){
   }catch(err){ document.getElementById('loginMsg').innerText = "GAGAL CATCH: " + err.message; }
 }
 async function doLogout(){ await supabase.auth.signOut(); location.reload(); }
-function tampilUtama(){
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('mainBox').classList.remove('hidden');
-  initPeer(); muatDaftarChat();
-}
-function showTab(t){
-  document.getElementById('tabChat').classList.toggle('hidden', t !== 'chat');
-  document.getElementById('tabCall').classList.toggle('hidden', t !== 'call');
-}
-async function cekLogin(){
-  const r = await supabase.auth.getSession();
-  if(r.data && r.data.session && r.data.session.user){ myEmail = r.data.session.user.email; tampilUtama(); }
-}
-async function muatDaftarChat(){
-  const box = document.getElementById('chatList'); box.innerHTML = "Memuat...";
-  const r = await supabase.from('chats').select('*').or('user1.eq.'+myEmail+',user2.eq.'+myEmail).order('id',{ascending:false});
-  if(r.error){ box.innerText = "GAGAL: " + r.error.message; return; }
-  if(!r.data || r.data.length === 0){ box.innerText = "Belum ada chat. Buat chat baru di bawah!"; return; }
-  box.innerHTML = "";
-  r.data.forEach(function(c){
-    const teman = c.user1 === myEmail ? c.user2 : c.user1;
-    const b = document.createElement('button'); b.innerText = teman; b.onclick = function(){ chatAktif = c.id; muatPesan(); }; box.appendChild(b);
-  });
-}
-async function mulaiChatBaru(){
-  try{
-    const teman = document.getElementById('temanEmail').value.trim();
-    if(!teman){ alert("Isi email teman dulu!"); return; }
-    if(teman === myEmail){ alert("Itu email kamu sendiri!"); return; }
-    const r = await supabase.from('chats').insert([{user1:myEmail, user2:teman}]).select().single();
-    if(r.error){ alert("GAGAL: " + r.error.message); return; }
-    chatAktif = r.data.id; muatDaftarChat(); muatPesan();
-  }catch(err){ alert("GAGAL CATCH: " + err.message); }
-}
-async function muatPesan(){
-  if(!chatAktif) return;
-  const r = await supabase.from('messages').select('*').eq('chat_id', chatAktif).order('id',{ascending:true});
-  const box = document.getElementById('chatBox'); box.innerHTML = "";
-  if(r.data) r.data.forEach(function(m){ const d = document.createElement('div'); d.innerText = m.sender + ": " + m.text; box.appendChild(d); });
-  box.scrollTop = box.scrollHeight;
-}
-async function kirimPesan(){
-  if(!chatAktif){ alert("Pilih chat dulu!"); return; }
-  const t = document.getElementById('pesanInput').value.trim(); if(!t) return;
-  const r = await supabase.from('messages').insert([{chat_id:chatAktif, sender:myEmail, text:t}]);
-  if(r.error){ alert("GAGAL: " + r.error.message); return; }
-  document.getElementById('pesanInput').value = ""; muatPesan();
-}
-function initPeer(){
-  const myId = "vobrol-" + myEmail.split('@')[0].toLowerCase().replace(/[^a-z0-9]/g,'');
-  document.getElementById('myId').innerText = myId;
-  peer = new Peer(myId);
-  peer.on('call', function(call){
-    navigator.mediaDevices.getUserMedia({video:true, audio:true}).then(function(s){
-      streamLokal = s; document.getElementById('myVideo').srcObject = s; call.answer(s);
-      call.on('stream', function(rs){ document.getElementById('temanVideo').srcObject = rs; }); callAktif = call;
-    });
-  });
-}
-async function panggil(){
-  const temanId = document.getElementById('temanId').value.trim(); if(!temanId){ alert("Isi ID teman!"); return; }
-  const s = await navigator.mediaDevices.getUserMedia({video:true, audio:true});
-  streamLokal = s; document.getElementById('myVideo').srcObject = s;
-  const call = peer.call(temanId, s); callAktif = call;
-  call.on('stream', function(rs){ document.getElementById('temanVideo').srcObject = rs; });
-}
-function tutupCall(){ if(callAktif) callAktif.close(); if(streamLokal) streamLokal.getTracks().forEach(function(t){ t.stop(); }); }
-cekLogin();
 </script>
 </body></html>
 
-
-
-
-  
+    
