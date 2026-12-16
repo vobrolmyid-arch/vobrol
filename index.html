@@ -8,46 +8,75 @@
 h1{font-size:32px;line-height:1.1}h1 span{color:#1295E0}
 p{color:#5A6B7F;line-height:1.6}
 .card{border:1px solid #E2E8F0;border-radius:14px;padding:14px;margin:10px 0}
-input,button{padding:12px;border-radius:10px;border:1px solid #CBD5E0;font-size:16px}
+input,button{padding:12px;border-radius:10px;border:1px solid #CBD5E0;font-size:16px;width:100%;box-sizing:border-box;margin:5px 0}
 button{background:#1295E0;color:#fff;border:0;font-weight:800}
-#chat{height:260px;overflow:auto;border:1px solid #E2E8F0;border-radius:12px;padding:10px;background:#F8FAFC}
-.msg{margin:6px 0}.msg b{color:#1A365D}
+#chat{height:240px;overflow:auto;border:1px solid #E2E8F0;border-radius:12px;padding:10px;background:#F8FAFC}
+.msg{margin:6px 0}
 </style></head><body>
 <div class="top">Karya Anak Bangsa - Buatan Indonesia</div>
 <div class="wrap">
 <h1>Ngobrol Lebih Dekat,<br><span>Di Mana Pun.</span></h1>
-<p>Vobrol - Chat, Call, dan Video Call. Buka di: <b>vobrol.my.id</b></p>
-<div class="card"><b>💬 Chat Vobrol - Live</b><p style="font-size:13px">Coba kirim pesan di bawah. Pesan tersimpan di Supabase.</p>
+<div class="card" id="loginBox"><b>🔐 Login Vobrol</b><p style="font-size:13px">Masukkan email, nanti dikirim kode OTP 6 digit ke email kamu.</p>
+<input id="email" type="email" placeholder="email kamu, contoh: nama@gmail.com">
+<button onclick="kirimOTP()">Kirim Kode OTP</button>
+<input id="otp" placeholder="Kode OTP 6 digit dari email" inputmode="numeric">
+<button onclick="verifikasi()" style="background:#D32F2F">Masuk dengan OTP</button>
+<p id="loginStatus" style="font-size:13px"></p></div>
+<div class="card" id="chatBox" style="display:none"><b>💬 Chat Vobrol - Live</b><p id="who" style="font-size:13px"></p>
 <div id="chat">Memuat chat...</div><br>
-<input id="nama" placeholder="Nama kamu" style="width:32%">
-<input id="pesan" placeholder="Tulis pesan..." style="width:48%">
+<input id="pesan" placeholder="Tulis pesan...">
 <button onclick="kirim()">Kirim</button>
+<button onclick="keluar()" style="background:#64748B">Keluar</button>
 <p id="status" style="font-size:13px"></p></div>
 <div class="card"><b>Call</b><p>Suara jernih untuk keluarga dan kerja.</p></div>
 <div class="card"><b>Video Call</b><p>Tatap muka walau jauh, langsung dari browser.</p></div>
-<div class="card"><b>Install di Android - Tanpa 【entity-Play Store¦canonical_name=Play Store】</b><p>1. Buka vobrol.my.id di Chrome HP<br>2. Titik tiga - Tambahkan ke Layar Utama<br>3. Install</p></div>
 <p style="text-align:center;font-size:13px">© Vobrol - vobrol.my.id</p>
 </div>
 <script>
 const SUPA_URL="https://mtueblyhnrltrcbxjcsv.supabase.co";
 const SUPA_KEY="sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI";
 const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+async function kirimOTP(){
+  const email=document.getElementById('email').value.trim();
+  const s=document.getElementById('loginStatus');
+  if(!email.includes('@')){s.textContent='Isi email yang bener ya.';return;}
+  s.textContent='Mengirim OTP...';
+  const {error}=await sb.auth.signInWithOtp({email});
+  s.textContent=error?'Gagal: '+error.message:'OTP terkirim! Cek email / spam kamu, masukin 6 digit di bawah.';
+}
+async function verifikasi(){
+  const email=document.getElementById('email').value.trim();
+  const token=document.getElementById('otp').value.trim();
+  const s=document.getElementById('loginStatus');
+  const {data,error}=await sb.auth.verifyOtp({email,token,type:'email'});
+  if(error){s.textContent='Gagal: '+error.message;return;}
+  s.textContent='Berhasil login!'; cekLogin();
+}
+async function cekLogin(){
+  const {data}=await sb.auth.getUser();
+  if(data.user){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('chatBox').style.display='block';
+    document.getElementById('who').textContent='Login sebagai: '+data.user.email;
+    load();
+  }
+}
+async function keluar(){await sb.auth.signOut(); location.reload();}
 async function load(){
   const {data,error}=await sb.from('messages').select('*').order('created_at',{ascending:false}).limit(20);
   const box=document.getElementById('chat');
   if(error){box.innerHTML='Gagal load: '+error.message;return;}
   if(!data||!data.length){box.innerHTML='Belum ada pesan. Jadi yang pertama kirim!';return;}
-  box.innerHTML=data.reverse().map(m=>'<div class="msg"><b>'+(m.sender_id||'Anon').slice(0,12)+':</b> '+(m.body||'')).join('');
+  box.innerHTML=data.reverse().map(m=>'<div class="msg"><b>'+(m.sender_id||'Anon').slice(0,30)+':</b> '+(m.body||'')).join('');
 }
 async function kirim(){
-  const nama=document.getElementById('nama').value.trim()||'Anon';
+  const {data}=await sb.auth.getUser();
   const pesan=document.getElementById('pesan').value.trim();
   const st=document.getElementById('status');
   if(!pesan){st.textContent='Tulis pesan dulu ya.';return;}
-  st.textContent='Mengirim...';
-  const {error}=await sb.from('messages').insert([{sender_id:nama,body:pesan}]);
+  const {error}=await sb.from('messages').insert([{sender_id:data.user.email,body:pesan}]);
   if(error){st.textContent='Gagal: '+error.message;return;}
   document.getElementById('pesan').value=''; st.textContent='Terkirim!'; load();
 }
-load(); setInterval(load,5000);
+cekLogin(); setInterval(()=>{if(document.getElementById('chatBox').style.display!=='none') load();},5000);
 </script></body></html>
