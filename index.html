@@ -2,6 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vobrol - Chat Call Video Call</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>body{margin:0;font-family:system-ui,Arial;color:#1A365D}
 .top{background:#D32F2F;color:#fff;text-align:center;padding:10px;font-weight:700}
 .wrap{max-width:800px;margin:0 auto;padding:20px 16px}
@@ -10,13 +11,14 @@ p{color:#5A6B7F;line-height:1.6}
 .card{border:1px solid #E2E8F0;border-radius:14px;padding:14px;margin:10px 0}
 input,button{padding:12px;border-radius:10px;border:1px solid #CBD5E0;font-size:16px;width:100%;box-sizing:border-box;margin:5px 0}
 button{background:#1295E0;color:#fff;border:0;font-weight:800}
-#chat{height:240px;overflow:auto;border:1px solid #E2E8F0;border-radius:12px;padding:10px;background:#F8FAFC}
+#chat{height:200px;overflow:auto;border:1px solid #E2E8F0;border-radius:12px;padding:10px;background:#F8FAFC}
+video{width:100%;border-radius:12px;background:#000;margin:5px 0}
 .msg{margin:6px 0}
 </style></head><body>
 <div class="top">Karya Anak Bangsa - Buatan Indonesia</div>
 <div class="wrap">
 <h1>Ngobrol Lebih Dekat,<br><span>Di Mana Pun.</span></h1>
-<div class="card" id="loginBox"><b>🔐 Login Vobrol</b><p style="font-size:13px">Daftar sekali pakai email + password, habis itu langsung bisa login. Gak perlu kode OTP.</p>
+<div class="card" id="loginBox"><b>🔐 Login Vobrol</b>
 <input id="email" type="email" placeholder="email kamu">
 <input id="pass" type="password" placeholder="password, min 6 huruf">
 <button onclick="daftar()">Daftar Akun Baru</button>
@@ -28,14 +30,20 @@ button{background:#1295E0;color:#fff;border:0;font-weight:800}
 <button onclick="kirim()">Kirim</button>
 <button onclick="keluar()" style="background:#64748B">Keluar</button>
 <p id="status" style="font-size:13px"></p></div>
-<div class="card"><b>Call</b><p>Suara jernih untuk keluarga dan kerja.</p></div>
-<div class="card"><b>Video Call</b><p>Tatap muka walau jauh, langsung dari browser.</p></div>
+<div class="card" id="callBox" style="display:none"><b>📹 Video Call / 📞 Call</b><p id="myid" style="font-size:13px">Menghubungkan...</p>
+<video id="myVideo" autoplay muted playsinline></video>
+<video id="peerVideo" autoplay playsinline></video>
+<input id="peerId" placeholder="Masukkan ID teman kamu, contoh: vobrol-123">
+<button onclick="mulaiCall()" style="background:#16A34A">Mulai Video Call</button>
+<button onclick="tutupCall()" style="background:#DC2626">Tutup Call</button>
+<p style="font-size:13px">Cara pakai: 1. Bagikan ID kamu di atas ke teman kamu via chat. 2. Teman kamu masukin ID kamu di sini, ketuk Mulai Video Call. 3. Izinkan kamera + mic saat muncul popup.</p></div>
 <p style="text-align:center;font-size:13px">© Vobrol - vobrol.my.id</p>
 </div>
 <script>
 const SUPA_URL="https://mtueblyhnrltrcbxjcsv.supabase.co";
 const SUPA_KEY="sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI";
 const sb=supabase.createClient(SUPA_URL,SUPA_KEY);
+let peer=null, myStream=null, currentCall=null;
 async function daftar(){
   const email=document.getElementById('email').value.trim();
   const password=document.getElementById('pass').value;
@@ -59,8 +67,9 @@ async function cekLogin(){
   if(data.user){
     document.getElementById('loginBox').style.display='none';
     document.getElementById('chatBox').style.display='block';
+    document.getElementById('callBox').style.display='block';
     document.getElementById('who').textContent='Login sebagai: '+data.user.email;
-    load();
+    load(); initPeer(data.user.email);
   }
 }
 async function keluar(){await sb.auth.signOut(); location.reload();}
@@ -79,6 +88,33 @@ async function kirim(){
   const {error}=await sb.from('messages').insert([{sender_id:data.user.email,body:pesan}]);
   if(error){st.textContent='Gagal: '+error.message;return;}
   document.getElementById('pesan').value=''; st.textContent='Terkirim!'; load();
+}
+function initPeer(email){
+  const id='vobrol-'+email.split('@')[0].replace(/[^a-z0-9]/gi,'').toLowerCase();
+  document.getElementById('myid').textContent='ID kamu: '+id+' - Bagikan ID ini ke teman kamu.';
+  peer=new Peer(id);
+  peer.on('call', async (call)=>{
+    myStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+    document.getElementById('myVideo').srcObject=myStream;
+    call.answer(myStream);
+    call.on('stream', s=>{document.getElementById('peerVideo').srcObject=s;});
+    currentCall=call;
+  });
+}
+async function mulaiCall(){
+  const pid=document.getElementById('peerId').value.trim();
+  if(!pid){alert('Isi dulu ID teman kamu');return;}
+  myStream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  document.getElementById('myVideo').srcObject=myStream;
+  const call=peer.call(pid, myStream);
+  call.on('stream', s=>{document.getElementById('peerVideo').srcObject=s;});
+  currentCall=call;
+}
+function tutupCall(){
+  if(currentCall) currentCall.close();
+  if(myStream) myStream.getTracks().forEach(t=>t.stop());
+  document.getElementById('myVideo').srcObject=null;
+  document.getElementById('peerVideo').srcObject=null;
 }
 cekLogin(); setInterval(()=>{if(document.getElementById('chatBox').style.display!=='none') load();},5000);
 </script></body></html>
