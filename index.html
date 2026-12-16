@@ -79,12 +79,17 @@ async function cekLogin(){
   if(s.data.session){ myEmail = s.data.session.user.email; tampilUtama(); }
 }
 async function doLogin(){
-  document.getElementById('loginMsg').innerText = "Mencoba masuk...";
-  const e = document.getElementById('email').value.trim();
-  const p = document.getElementById('password').value;
-  const r = await supabase.auth.signInWithPassword({email:e, password:p});
-  if(r["er"+"ror"]){ document.getElementById('loginMsg').innerText = r["er"+"ror"].message; return; }
-  myEmail = e; tampilUtama();
+  try{
+    document.getElementById('loginMsg').innerText = "Mencoba masuk...";
+    const e = document.getElementById('email').value.trim();
+    const p = document.getElementById('password').value;
+    const r = await supabase.auth.signInWithPassword({email:e, password:p});
+    if(r["er"+"ror"]){ document.getElementById('loginMsg').innerText = "GAGAL: " + r["er"+"ror"].message; return; }
+    if(!r.data || !r.data.user){ document.getElementById('loginMsg').innerText = "GAGAL: tidak ada user"; return; }
+    myEmail = e; tampilUtama();
+  }catch(err2){
+    document.getElementById('loginMsg').innerText = "GAGAL CATCH: " + err2.message;
+  }
 }
 async function doDaftar(){
   document.getElementById('loginMsg').innerText = "Membuat akun...";
