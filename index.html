@@ -601,6 +601,32 @@ k.style.setProperty('color','#000000','important');
 gelembungBiruKuat();
 setInterval(gelembungBiruKuat,200);
 </script>
+<script>
+function gelembungBiruFinal(){
+var semuaKotak3=document.querySelectorAll('div,p,span');
+semuaKotak3.forEach(function(k){
+if(k.textContent.indexOf('•')>-1 && k.textContent.indexOf('Des')>-1 && k.textContent.length<200){
+var warna=window.getComputedStyle(k).backgroundColor;
+if(warna=='rgb(191, 233, 255)')return;
+var angka=warna.match(/\d+/g);
+if(angka && angka.length>=3){
+var r=parseInt(angka[0]);
+var g=parseInt(angka[1]);
+var b=parseInt(angka[2]);
+if(g>r+10){
+k.style.setProperty('background','#bfe9ff','important');
+k.style.setProperty('color','#000000','important');
+}
+}
+}
+});
+}
+gelembungBiruFinal();
+var penjaga=new MutationObserver(function(){
+gelembungBiruFinal();
+});
+penjaga.observe(document.body,{childList:true,subtree:true});
+</script>
 </body></html>
 
     
