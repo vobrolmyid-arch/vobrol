@@ -790,6 +790,40 @@ gambarRapi();
 var penjagaGambar=new MutationObserver(function(){gambarRapi();});
 penjagaGambar.observe(document.body,{childList:true,subtree:true});
 </script>
+<script>
+window.tahanTurunSampai=0;
+function tahanTurun(){
+window.tahanTurunSampai=Date.now()+30000;
+}
+document.addEventListener('wheel',function(e){
+if(e.deltaY<0)tahanTurun();
+},{passive:true});
+document.addEventListener('touchstart',tahanTurun,{passive:true});
+document.addEventListener('pointerdown',tahanTurun,{passive:true});
+var asliIntoView=Element.prototype.scrollIntoView;
+Element.prototype.scrollIntoView=function(){
+if(Date.now()<window.tahanTurunSampai)return;
+return asliIntoView.apply(this,arguments);
+};
+var asliWindowScrollTo=window.scrollTo.bind(window);
+window.scrollTo=function(x,y){
+var tujuan=(typeof x=='object'&&x)?x.top:y;
+if(Date.now()<window.tahanTurunSampai && tujuan>window.scrollY)return;
+return asliWindowScrollTo.apply(null,arguments);
+};
+var asliElemScrollTo=Element.prototype.scrollTo;
+Element.prototype.scrollTo=function(x,y){
+var tujuan=(typeof x=='object'&&x)?x.top:y;
+if(Date.now()<window.tahanTurunSampai && tujuan>this.scrollTop)return;
+return asliElemScrollTo.apply(this,arguments);
+};
+var asliElemScrollBy=Element.prototype.scrollBy;
+Element.prototype.scrollBy=function(x,y){
+var gerak=(typeof x=='object'&&x)?x.top:y;
+if(Date.now()<window.tahanTurunSampai && gerak>0)return;
+return asliElemScrollBy.apply(this,arguments);
+};
+</script>
 </body></html>
 
     
