@@ -44,6 +44,17 @@ document.getElementById('chatList').innerHTML+="<p>"+e+"</p>";
 document.getElementById('chatMsg').value="";
 }
 </script>
+<script>
+async function doKirim(){
+var e=document.getElementById('chatMsg').value;
+if(!e)return;
+var em=document.getElementById('email').value;
+var r=await supabase.from('messages').insert({email:em,isi:e});
+if(r.error){alert("GAGAL KIRIM: "+r.error.message);return;}
+document.getElementById('chatList').innerHTML+="<p><b>"+em+":</b> "+e+"</p>";
+document.getElementById('chatMsg').value="";
+}
+</script>
 </body></html>
 
     
