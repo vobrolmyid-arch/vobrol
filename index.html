@@ -643,6 +643,25 @@ kotakNamaEmoji.dispatchEvent(new Event('input'));
 kotakNamaEmoji.parentNode.insertBefore(pilihEmoji,kotakNamaEmoji.nextSibling);
 }
 </script>
+<script>
+var kotakPesan=document.querySelector('input[placeholder*="Tulis pesan"]');
+if(kotakPesan){
+var barisEmoji=document.createElement('div');
+barisEmoji.style.cssText='display:flex;gap:4px;flex-wrap:wrap;margin:8px 0;';
+['😀','😂','❤️','🔥','👍','🙏','😎','🌸','🚀','⭐','😍','🤣','👌','🎉','😢','😡'].forEach(function(e){
+var tombolEmoji=document.createElement('button');
+tombolEmoji.type='button';
+tombolEmoji.textContent=e;
+tombolEmoji.style.cssText='font-size:22px;padding:4px 8px;border:none;background:#e8f6ff;border-radius:8px;cursor:pointer;';
+tombolEmoji.onclick=function(){
+kotakPesan.value=kotakPesan.value+e;
+kotakPesan.focus();
+};
+barisEmoji.appendChild(tombolEmoji);
+});
+kotakPesan.parentNode.insertBefore(barisEmoji,kotakPesan);
+}
+</script>
 </body></html>
 
     
