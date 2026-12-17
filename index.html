@@ -689,6 +689,38 @@ barisSlide.style.display='none';
 kotakPesan2.parentNode.insertBefore(tombolSlide,kotakPesan2);
 }
 </script>
+<script>
+var kotakPesan3=document.getElementById('chatMsg');
+if(kotakPesan3){
+var pilihFile=document.createElement('input');
+pilihFile.type='file';
+pilihFile.accept='image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt';
+pilihFile.style.display='none';
+document.body.appendChild(pilihFile);
+var tombolLampiran=document.createElement('button');
+tombolLampiran.type='button';
+tombolLampiran.textContent='📎';
+tombolLampiran.style.cssText='font-size:22px;padding:4px 10px;border:none;background:#e8f6ff;border-radius:8px;cursor:pointer;margin:8px 6px 8px 0;';
+tombolLampiran.onclick=function(){pilihFile.click();};
+kotakPesan3.parentNode.insertBefore(tombolLampiran,kotakPesan3);
+pilihFile.onchange=async function(){
+var file=pilihFile.files[0];
+if(!file)return;
+tombolLampiran.textContent='⏳';
+var namaFile=Date.now()+'_'+file.name.replace(/\s+/g,'_');
+var hasil=await supabase.storage.from('lampiran').upload(namaFile,file);
+if(hasil.error){alert('GAGAL UPLOAD: '+hasil.error.message);tombolLampiran.textContent='📎';return;}
+var alamat=supabase.storage.from('lampiran').getPublicUrl(namaFile).data.publicUrl;
+var kotakNama2=document.querySelector('input[placeholder*="Nama / User ID"]');
+var namaKirim=(kotakNama2&&kotakNama2.value)?kotakNama2.value:document.getElementById('email').value;
+var kirim=await supabase.from('messages').insert({email:namaKirim,isi:'📎 '+file.name+' '+alamat});
+tombolLampiran.textContent='📎';
+pilihFile.value='';
+if(kirim.error){alert('GAGAL KIRIM: '+kirim.error.message);return;}
+if(typeof doMuat=='function')doMuat();
+};
+}
+</script>
 </body></html>
 
     
