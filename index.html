@@ -1748,6 +1748,62 @@ new MutationObserver(sapuTandaRuang).observe(document.body,{childList:true,subtr
 setInterval(sapuTandaRuang,1000);
 sapuTandaRuang();
 </script>
-</body></html>
+</body>
+<script>
+(function(){
+var kodeTerakhir='',waktuTerakhir=0,lagiLolos=false;
+document.addEventListener('click',function(e){
+var b=e.target.closest('button');
+if(!b||lagiLolos){return;}
+var teks=b.textContent.trim();
+if(teks!=='Call'&&teks!=='Video Call'){return;}
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+if(ruang.indexOf('Pribadi:')!==0){return;}
+e.preventDefault();e.stopPropagation();
+var kolom=null;
+document.querySelectorAll('textarea,input[type=text],input:not([type])').forEach(function(k){
+if((k.placeholder||'').toLowerCase().indexOf('pesan')>-1){kolom=k;}
+});
+if(kolom){
+kolom.value='[Panggil:'+ruang.slice(8)+']';
+kolom.dispatchEvent(new Event('input',{bubbles:true}));
+document.querySelectorAll('button').forEach(function(x){
+if(x.textContent.trim()==='Kirim'){x.click();}
+});
+}
+setTimeout(function(){lagiLolos=true;b.click();lagiLolos=false;},1500);
+},true);
+setInterval(function(){
+var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var simpul;
+while(simpul=jalan.nextNode()){
+var m=simpul.textContent.match(/\[Panggil:([^\]]+)\]/);
+if(m){
+if(m[1]!==kodeTerakhir||Date.now()-waktuTerakhir>25000){
+kodeTerakhir=m[1];waktuTerakhir=Date.now();
+}
+var gelembung=simpul.parentElement;
+for(var i=0;i<2;i++){
+if(gelembung&&gelembung.parentElement&&(gelembung.parentElement.textContent||'').length<200){
+gelembung=gelembung.parentElement;
+}
+}
+if(gelembung){gelembung.style.display='none';}
+}
+}
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+if(kodeTerakhir&&Date.now()-waktuTerakhir<25000&&ruang!=='Pribadi:'+kodeTerakhir){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()==='Terima'&&b.offsetParent!==null){
+document.querySelectorAll('button').forEach(function(x){
+if(x.textContent.trim()==='Tutup'){x.click();}
+});
+kodeTerakhir='';
+}
+});
+}
+},700);
+})();
+</script></body></html>
 
     
