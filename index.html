@@ -1289,6 +1289,36 @@ var btnS=document.getElementById('btnCallSuara');
 var btnV=document.getElementById('btnCallVideo');
 if(btnS){btnS.style.width='auto';btnS.style.display='inline-block';}
 if(btnV){btnV.style.width='auto';btnV.style.display='inline-block';}
+</script>
+<script>
+var audioVobrol=null;
+document.addEventListener('click',function(){
+if(!audioVobrol){audioVobrol=new (window.AudioContext||window.webkitAudioContext)();}
+if(audioVobrol.state==='suspended'){audioVobrol.resume();}
+});
+function bunyiNotif(){
+if(!audioVobrol){return;}
+[880,1174].forEach(function(f,i){
+var o=audioVobrol.createOscillator(),g=audioVobrol.createGain();
+o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(0.15,audioVobrol.currentTime+i*0.18);
+g.gain.exponentialRampToValueAtTime(0.001,audioVobrol.currentTime+i*0.18+0.16);
+o.connect(g);g.connect(audioVobrol.destination);
+o.start(audioVobrol.currentTime+i*0.18);
+o.stop(audioVobrol.currentTime+i*0.18+0.17);
+});
+}
+var bunyiTerakhir=0,mulaiAmati=Date.now()+4000;
+new MutationObserver(function(muts){
+if(Date.now()<mulaiAmati){return;}
+if(Date.now()-bunyiTerakhir<2500){return;}
+for(var i=0;i<muts.length;i++){
+if(muts[i].addedNodes.length>0){
+var teks=muts[i].addedNodes[0].textContent||'';
+if(teks.trim().length>1){bunyiTerakhir=Date.now();bunyiNotif();return;}
+}
+}
+}).observe(document.body,{childList:true,subtree:true});
 </script></body></html>
 
     
