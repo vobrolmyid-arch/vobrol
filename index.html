@@ -860,6 +860,18 @@ asliScrollTopKotak.set.call(this,nilai);
 });
 }
 </script>
+<script>
+var doMuatAsli=doMuat;
+doMuat=async function(){
+var kotak=document.getElementById('chatList');
+var sebelum=kotak?kotak.scrollTop:0;
+var diBawah=kotak?(kotak.scrollHeight-sebelum-kotak.clientHeight<150):true;
+await doMuatAsli();
+if(kotak && !diBawah){
+kotak.scrollTop=sebelum;
+}
+};
+</script>
 </body></html>
 
     
