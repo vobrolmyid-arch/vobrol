@@ -1319,6 +1319,29 @@ if(teks.trim().length>1){bunyiTerakhir=Date.now();bunyiNotif();return;}
 }
 }
 }).observe(document.body,{childList:true,subtree:true});
+</script>
+<script>
+var panjangChatTerakhir=0;
+setTimeout(function(){panjangChatTerakhir=document.body.innerText.length;},5000);
+setInterval(function(){
+var p=document.body.innerText.length;
+if(p<panjangChatTerakhir){panjangChatTerakhir=p;}
+},3000);
+bunyiNotif=function(){
+var p=document.body.innerText.length;
+if(p<=panjangChatTerakhir+2){return;}
+panjangChatTerakhir=p;
+if(!audioVobrol){return;}
+[880,1174].forEach(function(f,i){
+var o=audioVobrol.createOscillator(),g=audioVobrol.createGain();
+o.frequency.value=f;o.type='sine';
+g.gain.setValueAtTime(0.15,audioVobrol.currentTime+i*0.18);
+g.gain.exponentialRampToValueAtTime(0.001,audioVobrol.currentTime+i*0.18+0.16);
+o.connect(g);g.connect(audioVobrol.destination);
+o.start(audioVobrol.currentTime+i*0.18);
+o.stop(audioVobrol.currentTime+i*0.18+0.17);
+});
+};
 </script></body></html>
 
     
