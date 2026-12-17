@@ -917,6 +917,29 @@ alatUkur.textContent='UKUR chatList tidak ketemu';
 }
 },500);
 </script>
+<script>
+var kotakJaga=document.getElementById('chatList');
+if(kotakJaga){
+var posisiUser=null;
+var abaikanScrollSampai=0;
+kotakJaga.addEventListener('scroll',function(){
+if(Date.now()<abaikanScrollSampai)return;
+var jarak=kotakJaga.scrollHeight-kotakJaga.scrollTop-kotakJaga.clientHeight;
+if(jarak>20){
+posisiUser=kotakJaga.scrollTop;
+}else{
+posisiUser=null;
+}
+});
+var penjagaPosisi=new MutationObserver(function(){
+if(posisiUser!==null){
+abaikanScrollSampai=Date.now()+600;
+kotakJaga.scrollTop=posisiUser;
+}
+});
+penjagaPosisi.observe(kotakJaga,{childList:true,subtree:true});
+}
+</script>
 </body></html>
 
     
