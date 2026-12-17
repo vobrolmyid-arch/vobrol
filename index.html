@@ -1056,6 +1056,17 @@ if(bawahAwet){this.scrollTop=this.scrollHeight;}else{this.scrollTop=stAwet;}
 });
 }
 </script>
+<script>
+var asliMuat=window.doMuat;
+var hitungMuat=0;
+if(typeof asliMuat==='function'){
+window.doMuat=function(){
+hitungMuat++;
+if(hitungMuat>3)return;
+return asliMuat.apply(this,arguments);
+};
+}
+</script>
 </body></html>
 
     
