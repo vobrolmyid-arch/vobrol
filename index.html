@@ -504,6 +504,21 @@ kanan2.appendChild(namaApp2);kanan2.appendChild(subApp2);
 bannerFinal.appendChild(kanan2);
 document.body.insertBefore(bannerFinal,document.body.firstChild);
 </script>
+<script>
+var semuaHeader=document.querySelectorAll('div,header,section');
+semuaHeader.forEach(function(el){
+if(el.textContent.indexOf('Karya Anak Bangsa')>-1 && el.textContent.length<90){
+el.style.background='#0a2a5e';
+el.style.color='#ffffff';
+var anak=el.querySelectorAll('*');
+anak.forEach(function(a){a.style.color='#ffffff';});
+var induk=el.parentElement;
+if(induk && induk.textContent.length<90){
+induk.style.background='#0a2a5e';
+}
+}
+});
+</script>
 </body></html>
 
     
