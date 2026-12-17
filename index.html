@@ -579,6 +579,28 @@ k.style.color='#000000';
 gelembungBiru();
 setInterval(gelembungBiru,500);
 </script>
+<script>
+function gelembungBiruKuat(){
+var semuaKotak2=document.querySelectorAll('div,p,span');
+semuaKotak2.forEach(function(k){
+if(k.textContent.indexOf('•')>-1 && k.textContent.indexOf('Des')>-1 && k.textContent.length<200){
+var warna=window.getComputedStyle(k).backgroundColor;
+var angka=warna.match(/\d+/g);
+if(angka && angka.length>=3){
+var r=parseInt(angka[0]);
+var g=parseInt(angka[1]);
+var b=parseInt(angka[2]);
+if(g>r+10 || b>r+20){
+k.style.setProperty('background','#bfe9ff','important');
+k.style.setProperty('color','#000000','important');
+}
+}
+}
+});
+}
+gelembungBiruKuat();
+setInterval(gelembungBiruKuat,200);
+</script>
 </body></html>
 
     
