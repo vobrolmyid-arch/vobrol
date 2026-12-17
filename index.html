@@ -1284,6 +1284,11 @@ document.getElementById('btnCallVideo').onclick=function(){mulaiCall(true);};
 document.getElementById('btnCallSuara').onclick=function(){mulaiCall(false);};
 document.getElementById('btnTerima').onclick=terimaCall;
 document.getElementById('btnTutup').onclick=function(){tutupCall(true);};
+</script><script>
+var btnS=document.getElementById('btnCallSuara');
+var btnV=document.getElementById('btnCallVideo');
+if(btnS){btnS.style.width='auto';btnS.style.display='inline-block';}
+if(btnV){btnV.style.width='auto';btnV.style.display='inline-block';}
 </script></body></html>
 
     
