@@ -1038,6 +1038,24 @@ doMuat();
 }
 },3000);
 </script>
+<script>
+var kotakAwet=document.getElementById('chatList');
+if(kotakAwet && !kotakAwet.__awet){
+kotakAwet.__awet=1;
+var descAwet=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+var bersihAwet=function(s){return (s||'').replace(/ style="[^"]*"/g,'');};
+Object.defineProperty(kotakAwet,'innerHTML',{
+get:function(){return descAwet.get.call(this);},
+set:function(v){
+if(bersihAwet(v)===bersihAwet(descAwet.get.call(this)))return;
+var stAwet=this.scrollTop;
+var bawahAwet=this.scrollHeight-this.scrollTop-this.clientHeight<=20;
+descAwet.set.call(this,v);
+if(bawahAwet){this.scrollTop=this.scrollHeight;}else{this.scrollTop=stAwet;}
+}
+});
+}
+</script>
 </body></html>
 
     
