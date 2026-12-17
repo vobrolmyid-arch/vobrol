@@ -1441,6 +1441,35 @@ d.style.display=(d.dataset.ruangPesan===ruang)?'':'none';
 });
 },600);
 })();
+</script>
+<script>
+function tempelTandaRuang(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+document.querySelectorAll('textarea,input[type=text],input:not([type])').forEach(function(k){
+if(k.offsetParent!==null&&k.value.trim()&&k.value.indexOf('[Ruang:')<0){
+k.value='[Ruang:'+ruang+'] '+k.value;
+}
+});
+}
+document.addEventListener('click',function(e){
+var t=e.target;
+var tulisan=(t.textContent||t.value||'').trim();
+if(tulisan==='Kirim'||t.type==='submit'){tempelTandaRuang();}
+},true);
+document.addEventListener('keydown',function(e){
+if(e.key==='Enter'){tempelTandaRuang();}
+},true);
+</script>
+<script>
+tempelTandaRuang=function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+document.querySelectorAll('textarea,input[type=text],input:not([type])').forEach(function(k){
+if(k.value&&k.value.trim()&&k.value.indexOf('[Ruang:')<0){
+k.value='[Ruang:'+ruang+'] '+k.value;
+k.dispatchEvent(new Event('input',{bubbles:true}));
+}
+});
+};
 </script></body></html>
 
     
