@@ -627,6 +627,22 @@ gelembungBiruFinal();
 });
 penjaga.observe(document.body,{childList:true,subtree:true});
 </script>
+<script>
+var kotakNamaEmoji=document.querySelector('input[placeholder*="Nama / User ID"]');
+if(kotakNamaEmoji){
+var pilihEmoji=document.createElement('select');
+pilihEmoji.innerHTML='<option>😎</option><option>🌸</option><option>🔥</option><option>⭐</option><option>❤️</option><option>🚀</option><option>😀</option><option>🐱</option>';
+pilihEmoji.style.cssText='font-size:20px;padding:6px;margin:8px 0 8px 6px;border-radius:8px;';
+pilihEmoji.value=localStorage.getItem('vobrol_emoji')||'😎';
+pilihEmoji.onchange=function(){
+localStorage.setItem('vobrol_emoji',pilihEmoji.value);
+var namaPolos=kotakNamaEmoji.value.replace(/^(\p{Extended_Pictographic}\uFE0F?\s*)+/u,'');
+kotakNamaEmoji.value=pilihEmoji.value+' '+namaPolos;
+kotakNamaEmoji.dispatchEvent(new Event('input'));
+};
+kotakNamaEmoji.parentNode.insertBefore(pilihEmoji,kotakNamaEmoji.nextSibling);
+}
+</script>
 </body></html>
 
     
