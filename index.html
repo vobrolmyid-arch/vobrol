@@ -197,6 +197,37 @@ if(jmlTerakhir>=0&&r.data.length>jmlTerakhir){var terakhir=r.data[r.data.length-
 jmlTerakhir=r.data.length;
 }
 </script>
+<script>
+var jmlTerakhir=-1;
+function bunyiWA(){
+try{
+var ctx=new (window.AudioContext||window.webkitAudioContext)();
+[1318,1046].forEach(function(f,i){
+var o=ctx.createOscillator();var g=ctx.createGain();
+o.type='sine';o.frequency.value=f;
+g.gain.setValueAtTime(0.3,ctx.currentTime+i*0.15);
+g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+i*0.15+0.4);
+o.connect(g);g.connect(ctx.destination);
+o.start(ctx.currentTime+i*0.15);o.stop(ctx.currentTime+i*0.15+0.4);
+});
+}catch(e){}
+}
+async function doMuat(){
+var u=await supabase.auth.getUser();
+var emailKu=u.data.user?u.data.user.email:'';
+var namaKu=localStorage.getItem('vobrol_nama')||'';
+var r=await supabase.from('messages').select('*').order('created_at',{ascending:true});
+if(r.error||!r.data)return;
+var bln=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+var h="";
+for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;var n=(r.data[i].email||"").split("@")[0];var d=new Date(r.data[i].created_at);var jam=d.getDate()+" "+bln[d.getMonth()]+" "+("0"+d.getHours()).slice(-2)+"."+("0"+d.getMinutes()).slice(-2);var punyaku=(r.data[i].email==emailKu||r.data[i].email==namaKu);var gaya=punyaku?'background:#c8f7c5;margin-left:25%;':'background:#ffffff;margin-right:25%;';h+="<p style='"+gaya+"padding:8px;border-radius:10px;'><b>"+n+" • "+jam+":</b><br>"+r.data[i].isi+"</p>";}
+var box=document.getElementById('chatList');
+box.innerHTML=h;
+box.scrollTop=box.scrollHeight;
+if(jmlTerakhir>=0&&r.data.length>jmlTerakhir){var terakhir=r.data[r.data.length-1];if(terakhir.email!=emailKu&&terakhir.email!=namaKu){bunyiWA();}}
+jmlTerakhir=r.data.length;
+}
+</script>
 </body></html>
 
     
