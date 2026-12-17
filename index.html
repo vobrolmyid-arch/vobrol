@@ -128,6 +128,17 @@ inp.value='';
 doMuat();
 }
 </script>
+<script>
+async function doMuat(){
+var r=await supabase.from('messages').select('*').order('created_at',{ascending:true});
+if(r.error||!r.data)return;
+var h="";
+for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;var n=(r.data[i].email||"").split("@")[0];h+="<p><b>"+n+":</b><br>"+r.data[i].isi+"</p>";}
+var box=document.getElementById('chatList');
+box.innerHTML=h;
+box.scrollTop=box.scrollHeight;
+}
+</script>
 </body></html>
 
     
