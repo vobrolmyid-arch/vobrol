@@ -55,6 +55,16 @@ document.getElementById('chatList').innerHTML+="<p><b>"+em+":</b> "+e+"</p>";
 document.getElementById('chatMsg').value="";
 }
 </script>
+<script>
+async function doMuat(){
+var r=await supabase.from('messages').select('*').order('created_at',{ascending:true});
+if(r.error||!r.data)return;
+var h="";
+for(var i=0;i<r.data.length;i++){h+="<p><b>"+(r.data[i].email||"")+":</b> "+(r.data[i].isi||"")+"</p>";}
+document.getElementById('chatList').innerHTML=h;
+}
+setInterval(function(){if(document.getElementById('mainBox').style.display!="none")doMuat();},3000);
+</script>
 </body></html>
 
     
