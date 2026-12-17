@@ -99,6 +99,15 @@ document.addEventListener('keydown',function(e){
 if(e.key=='Enter'&&e.target.placeholder&&e.target.placeholder.indexOf('Tulis')>=0){doKirim();}
 });
 </script>
+<script>
+async function doMuat(){
+var r=await supabase.from('messages').select('*').order('created_at',{ascending:true});
+if(r.error||!r.data)return;
+var h="";
+for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;var n=(r.data[i].email||"").split("@")[0];h+="<p><b>"+n+":</b><br>"+r.data[i].isi+"</p>";}
+document.getElementById('chatList').innerHTML=h;
+}
+</script>
 </body></html>
 
     
