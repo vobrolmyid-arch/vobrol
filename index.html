@@ -721,6 +721,45 @@ if(typeof doMuat=='function')doMuat();
 };
 }
 </script>
+<script>
+function fotoJadiGambar(){
+document.querySelectorAll('input[type="file"]').forEach(function(f){
+f.style.display='none';
+});
+document.querySelectorAll('div,p').forEach(function(el){
+if(el.dataset.fotoJadi)return;
+if(el.textContent.indexOf('/storage/v1/object/public/lampiran/')==-1)return;
+var anakPunya=false;
+el.querySelectorAll('div,p').forEach(function(a){
+if(a.textContent.indexOf('/storage/v1/object/public/lampiran/')>-1)anakPunya=true;
+});
+if(anakPunya)return;
+var cocok=el.textContent.match(/https?:\/\/\S+/);
+if(!cocok)return;
+var alamat=cocok[0];
+var judul=el.textContent.replace(alamat,'').trim();
+el.dataset.fotoJadi='1';
+el.textContent=judul;
+el.appendChild(document.createElement('br'));
+if(/\.(jpg|jpeg|png|gif|webp)$/i.test(alamat)){
+var gambar=document.createElement('img');
+gambar.src=alamat;
+gambar.style.cssText='max-width:260px;width:100%;border-radius:10px;margin-top:6px;display:block;';
+el.appendChild(gambar);
+}else{
+var tautan=document.createElement('a');
+tautan.href=alamat;
+tautan.target='_blank';
+tautan.textContent='📄 Buka dokumen';
+tautan.style.cssText='color:#0b5cad;font-weight:bold;';
+el.appendChild(tautan);
+}
+});
+}
+fotoJadiGambar();
+var penjagaFoto=new MutationObserver(function(){fotoJadiGambar();});
+penjagaFoto.observe(document.body,{childList:true,subtree:true});
+</script
 </body></html>
 
     
