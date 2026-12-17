@@ -940,6 +940,32 @@ kotakJaga.scrollTop=posisiUser;
 penjagaPosisi.observe(kotakJaga,{childList:true,subtree:true});
 }
 </script>
+<script>
+var kotakKuat=document.getElementById('chatList');
+if(kotakKuat){
+var posisiKuat=null;
+var tanganTerakhir=0;
+['wheel','touchmove','pointerdown'].forEach(function(nama){
+kotakKuat.addEventListener(nama,function(){
+tanganTerakhir=Date.now();
+},{passive:true});
+});
+kotakKuat.addEventListener('scroll',function(){
+if(Date.now()-tanganTerakhir>1000)return;
+var jarakKuat=kotakKuat.scrollHeight-kotakKuat.scrollTop-kotakKuat.clientHeight;
+if(jarakKuat>20){
+posisiKuat=kotakKuat.scrollTop;
+}else{
+posisiKuat=null;
+}
+});
+setInterval(function(){
+if(posisiKuat!==null && Math.abs(kotakKuat.scrollTop-posisiKuat)>2){
+kotakKuat.scrollTop=posisiKuat;
+}
+},100);
+}
+</script>
 </body></html>
 
     
