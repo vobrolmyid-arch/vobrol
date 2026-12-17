@@ -1701,6 +1701,20 @@ location.reload();
 }
 });
 },700);
+</script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.indexOf('Pribadi')>-1){
+b.onclick=function(){
+var kode=prompt('Isi kode berdua, contoh 1234:');
+if(!kode){return;}
+localStorage.setItem('ruangVobrol','Pribadi:'+kode.trim());
+location.reload();
+};
+}
+});
+},700);
 </script></body></html>
 
     
