@@ -13,7 +13,7 @@
 <button class="btn-green" onclick="doLogin()">Masuk</button>
 <button class="btn-grey" onclick="doDaftar()">Daftar Akun Baru</button>
 <p id="loginMsg" style="color:red"></p></div>
-<div id="mainBox" style="display:none" class="card"><h2>BERHASIL MASUK!</h2><p id="siapa"></p><button class="btn-grey" onclick="doLogout()">Keluar</button></div>
+<div id="mainBox" style="display:none" class="card"><h2>BERHASIL MASUK!</h2><p id="siapa"></p><div id="chatList"></div><input id="chatMsg" placeholder="Tulispesan..."><button class="btn-green" onclick="doKirim()">Kirim</button><button class="btn-grey" onclick="doLogout()">Keluar</button></div>
 </div>
 <script>
 var SUPABASE_URL = "https://mtueblyhnrltrcbxjcsv.supabase.co";
