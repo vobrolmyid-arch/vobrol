@@ -759,7 +759,37 @@ el.appendChild(tautan);
 fotoJadiGambar();
 var penjagaFoto=new MutationObserver(function(){fotoJadiGambar();});
 penjagaFoto.observe(document.body,{childList:true,subtree:true});
-</script
+</script>
+<script>
+window.janganTurunSampai=0;
+document.addEventListener('wheel',function(e){
+if(e.deltaY<0)window.janganTurunSampai=Date.now()+10000;
+},{passive:true});
+document.addEventListener('touchmove',function(){
+window.janganTurunSampai=Date.now()+10000;
+},{passive:true});
+var asliScrollTop=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop');
+Object.defineProperty(Element.prototype,'scrollTop',{
+get:function(){return asliScrollTop.get.call(this);},
+set:function(nilai){
+if(Date.now()<window.janganTurunSampai && nilai>asliScrollTop.get.call(this))return;
+asliScrollTop.set.call(this,nilai);
+}
+});
+function gambarRapi(){
+document.querySelectorAll('img').forEach(function(g){
+if(g.src.indexOf('/storage/v1/object/public/lampiran/')>-1){
+g.style.setProperty('max-height','200px','important');
+g.style.setProperty('object-fit','contain','important');
+g.style.setProperty('width','auto','important');
+g.style.setProperty('max-width','260px','important');
+}
+});
+}
+gambarRapi();
+var penjagaGambar=new MutationObserver(function(){gambarRapi();});
+penjagaGambar.observe(document.body,{childList:true,subtree:true});
+</script>
 </body></html>
 
     
