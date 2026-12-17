@@ -1620,6 +1620,67 @@ localStorage.setItem(kunci,isi.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'')
 }
 }
 },1000);
+</script>
+<script>
+(function(){
+var tombol=document.createElement('button');
+tombol.textContent='💬 Pribadi';
+tombol.style.cssText='position:fixed;top:220px;left:10px;z-index:9998;width:auto;display:inline-block;border:none;border-radius:20px;padding:8px 16px;font-weight:bold;cursor:pointer;background:#16a34a;color:#fff;font-family:Arial,sans-serif';
+tombol.onclick=function(){
+var saya=localStorage.getItem('namaPribadiSaya');
+if(!saya){saya=prompt('Nama Pa sendiri:');if(!saya){return;}localStorage.setItem('namaPribadiSaya',saya.trim());}
+var lawan=prompt('Chat pribadi sama siapa? Isi namanya:');
+if(!lawan){return;}
+var pasangan=[saya.trim(),lawan.trim()].sort().join('|');
+localStorage.setItem('ruangVobrol','Pribadi:'+pasangan);
+location.reload();
+};
+document.body.appendChild(tombol);
+setInterval(function(){
+var kolomSandi=document.querySelector('input[type=password]');
+tombol.style.display=(kolomSandi&&kolomSandi.offsetParent!==null)?'none':'block';
+},700);
+})();
+tempelTandaRuang=function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+document.querySelectorAll('textarea,input[type=text],input:not([type])').forEach(function(k){
+if(k.value&&k.value.trim()&&(k.placeholder||'').toLowerCase().indexOf('pesan')>-1&&k.value.indexOf('[Ruang:')<0&&k.value.indexOf('[Pribadi:')<0){
+if(ruang.indexOf('Pribadi:')===0){k.value='['+ruang+'] '+k.value;}
+else{k.value='[Ruang:'+ruang+'] '+k.value;}
+k.dispatchEvent(new Event('input',{bubbles:true}));
+}
+});
+};
+sapuTandaRuang=function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var daftar=[],simpul;
+while(simpul=jalan.nextNode()){
+if(simpul.textContent.indexOf('[Ruang:')>-1||simpul.textContent.indexOf('[Pribadi:')>-1){daftar.push(simpul);}
+}
+daftar.forEach(function(n){
+var gelembung=n.parentElement;
+for(var i=0;i<3;i++){
+if(gelembung&&gelembung.parentElement&&(gelembung.parentElement.textContent||'').length<300){
+gelembung=gelembung.parentElement;
+}
+}
+if(gelembung){
+var teks=gelembung.textContent||'';
+var tandaPribadi=teks.match(/\[Pribadi:([^\]]+)\]/);
+var tandaRuang=teks.match(/\[Ruang:(Umum|Keluarga|Teman)\]/g);
+if(tandaPribadi){
+gelembung.style.display=(ruang==='Pribadi:'+tandaPribadi[1])?'':'none';
+}else if(tandaRuang){
+var terakhir=tandaRuang[tandaRuang.length-1].match(/\[Ruang:(Umum|Keluarga|Teman)\]/)[1];
+gelembung.style.display=(terakhir===ruang)?'':'none';
+}
+}
+n.textContent=n.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'').replace(/\[Pribadi:[^\]]+\]\s*/g,'');
+});
+};
+new MutationObserver(sapuTandaRuang).observe(document.body,{childList:true,subtree:true});
+sapuTandaRuang();
 </script></body></html>
 
     
