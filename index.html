@@ -1116,6 +1116,22 @@ imgFull.style.display='block';
 }
 }
 </script>
+<script>
+if(typeof bannerFinal!=='undefined'){
+bannerFinal.style.background='#0a3d91';
+bannerFinal.style.padding='14px 10px';
+var imgPas=bannerFinal.querySelector('img');
+if(imgPas){
+imgPas.style.width='420px';
+imgPas.style.maxWidth='90vw';
+imgPas.style.height='auto';
+imgPas.style.objectFit='contain';
+imgPas.style.margin='0 auto';
+imgPas.style.webkitMaskImage='radial-gradient(ellipse 72% 72% at center, black 62%, transparent 98%)';
+imgPas.style.maskImage='radial-gradient(ellipse 72% 72% at center, black 62%, transparent 98%)';
+}
+}
+</script>
 </body></html>
 
     
