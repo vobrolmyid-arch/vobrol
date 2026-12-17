@@ -1715,6 +1715,39 @@ location.reload();
 }
 });
 },700);
-</script></body></html>
+</script>
+<script>
+sapuTandaRuang=function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var daftar=[],simpul;
+while(simpul=jalan.nextNode()){
+if(simpul.textContent.indexOf('[Ruang:')>-1||simpul.textContent.indexOf('[Pribadi:')>-1){daftar.push(simpul);}
+}
+daftar.forEach(function(n){
+var gelembung=n.parentElement;
+for(var i=0;i<2;i++){
+if(gelembung&&gelembung.parentElement&&(gelembung.parentElement.textContent||'').length<200){
+gelembung=gelembung.parentElement;
+}
+}
+if(gelembung&&!gelembung.dataset.tandaVobrol){
+var teks=n.textContent;
+var mp=teks.match(/\[Pribadi:([^\]]+)\]/);
+var mr=teks.match(/\[Ruang:(Umum|Keluarga|Teman)\]/g);
+if(mp){gelembung.dataset.tandaVobrol='Pribadi:'+mp[1];}
+else if(mr){gelembung.dataset.tandaVobrol=mr[mr.length-1].match(/\[Ruang:(Umum|Keluarga|Teman)\]/)[1];}
+}
+n.textContent=n.textContent.replace(/\[Ruang:[^\]]*\]\s*/g,'').replace(/\[Pribadi:[^\]]+\]\s*/g,'');
+});
+document.querySelectorAll('[data-tanda-vobrol]').forEach(function(g){
+g.style.display=(g.dataset.tandaVobrol===ruang)?'':'none';
+});
+};
+new MutationObserver(sapuTandaRuang).observe(document.body,{childList:true,subtree:true});
+setInterval(sapuTandaRuang,1000);
+sapuTandaRuang();
+</script>
+</body></html>
 
     
