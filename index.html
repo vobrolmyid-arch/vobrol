@@ -457,6 +457,18 @@ kanan.appendChild(namaApp);kanan.appendChild(subApp);
 banner3.appendChild(kanan);
 document.body.insertBefore(banner3,document.body.firstChild);
 </script>
+<script>
+var semuaBiru=[];
+var divSemua=document.querySelectorAll('div');
+for(var i=0;i<divSemua.length;i++){
+if(window.getComputedStyle(divSemua[i]).backgroundColor=='rgb(11, 92, 173)'){
+semuaBiru.push(divSemua[i]);
+}
+}
+for(var j=1;j<semuaBiru.length;j++){
+semuaBiru[j].remove();
+}
+</script>
 </body></html>
 
     
