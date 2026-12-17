@@ -1102,6 +1102,20 @@ var imgBesar=bannerFinal.querySelector('img');
 if(imgBesar){imgBesar.style.width='340px';imgBesar.style.maxWidth='88vw';}
 }
 </script>
+<script>
+if(typeof bannerFinal!=='undefined'){
+bannerFinal.style.padding='0';
+bannerFinal.style.overflow='hidden';
+var imgFull=bannerFinal.querySelector('img');
+if(imgFull){
+imgFull.style.width='100%';
+imgFull.style.maxWidth='none';
+imgFull.style.height='clamp(150px,28vw,210px)';
+imgFull.style.objectFit='cover';
+imgFull.style.display='block';
+}
+}
+</script>
 </body></html>
 
     
