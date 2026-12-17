@@ -1548,6 +1548,30 @@ clearTimeout(tundaSaring);
 tundaSaring=setTimeout(saringRuangTenang,900);
 }).observe(document.body,{childList:true,subtree:true});
 setTimeout(saringRuangTenang,1500);
+</script>
+<script>
+saringRuangTenang=function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+document.querySelectorAll('div').forEach(function(d){
+var t=d.textContent||'';
+if(t.indexOf('[Ruang:')<0||t.length>300){return;}
+var adaAnak=false;
+d.querySelectorAll('div').forEach(function(a){
+if((a.textContent||'').indexOf('[Ruang:')>-1){adaAnak=true;}
+});
+if(adaAnak){return;}
+var semua=t.match(/\[Ruang:(Umum|Keluarga|Teman)\]/g);
+var terakhir=semua[semua.length-1].match(/\[Ruang:(Umum|Keluarga|Teman)\]/)[1];
+if(terakhir!==ruang){d.style.display='none';return;}
+d.style.display='';
+var jalan=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);
+var simpul;
+while(simpul=jalan.nextNode()){
+simpul.textContent=simpul.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'');
+}
+});
+};
+setTimeout(saringRuangTenang,1200);
 </script></body></html>
 
     
