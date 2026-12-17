@@ -1024,6 +1024,20 @@ kotakTerakhir.scrollTop=posisiTerakhir;
 },50);
 }
 </script>
+<script>
+var nomorTerakhir=setInterval(function(){},100000);
+for(var i=1;i<=nomorTerakhir;i++){
+clearInterval(i);
+}
+setInterval(function(){
+var kotakBaru=document.getElementById('chatList');
+if(!kotakBaru)return;
+var jarakBaru=kotakBaru.scrollHeight-kotakBaru.scrollTop-kotakBaru.clientHeight;
+if(jarakBaru<=20 && typeof doMuat=='function'){
+doMuat();
+}
+},3000);
+</script>
 </body></html>
 
     
