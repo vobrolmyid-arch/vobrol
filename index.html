@@ -304,6 +304,23 @@ if(jmlTerakhir>=0&&r.data.length>jmlTerakhir){var terakhir=r.data[r.data.length-
 jmlTerakhir=r.data.length;
 }
 </script>
+<script>
+var selNada=document.querySelector('select');
+if(selNada){
+var opsiSamsung=document.createElement('option');
+opsiSamsung.value='samsung';
+opsiSamsung.text='Samsung siul';
+selNada.appendChild(opsiSamsung);
+selNada.value=localStorage.getItem('vobrol_nada')||'vobrol';
+}
+function bunyiPilihan(){
+var p=localStorage.getItem('vobrol_nada')||'vobrol';
+if(p=='vobrol')mainNada([784,988,1318],0.12);
+else if(p=='wa')mainNada([1318,1046],0.15);
+else if(p=='iphone')mainNada([1568],0.15);
+else if(p=='samsung')mainNada([1568,1318,1568,2093],0.14);
+}
+</script>
 </body></html>
 
     
