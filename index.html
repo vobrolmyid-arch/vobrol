@@ -1385,6 +1385,20 @@ var kolomSandi=document.querySelector('input[type=password]');
 var lagiLogin=kolomSandi&&kolomSandi.offsetParent!==null;
 kotakOnline.style.display=lagiLogin?'none':'block';
 },500);
+</script>
+<script>
+var cekNamaOnline=setInterval(function(){
+var kolomSandi=document.querySelector('input[type=password]');
+if(kolomSandi&&kolomSandi.offsetParent!==null){return;}
+clearInterval(cekNamaOnline);
+if(localStorage.getItem('namaVobrolBenar')){return;}
+var namaBenar=prompt('Nama Pa yang muncul di daftar Online:');
+if(namaBenar&&namaBenar.trim()){
+localStorage.setItem('namaVobrolOnline',namaBenar.trim());
+localStorage.setItem('namaVobrolBenar','1');
+location.reload();
+}
+},700);
 </script></body></html>
 
     
