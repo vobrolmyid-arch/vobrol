@@ -1342,6 +1342,37 @@ o.start(audioVobrol.currentTime+i*0.18);
 o.stop(audioVobrol.currentTime+i*0.18+0.17);
 });
 };
+</script>
+<script>
+(function(){
+var klien=null;
+[window.sb,window.supabaseClient,window.client,window.supabase].forEach(function(c){
+if(!klien&&c&&typeof c.channel==='function'){klien=c;}
+});
+if(!klien){return;}
+var nama=localStorage.getItem('namaVobrolOnline');
+if(!nama){
+for(var i=0;i<localStorage.length;i++){
+var v=localStorage.getItem(localStorage.key(i))||'';
+if(v.length>1&&v.length<30&&v.indexOf('{')<0&&v.indexOf('@')<0){nama=v;break;}
+}
+}
+if(!nama){nama=prompt('Nama Pa buat daftar online:')||'Pengguna Vobrol';}
+localStorage.setItem('namaVobrolOnline',nama);
+var kotak=document.createElement('div');
+kotak.style.cssText='position:fixed;top:135px;right:10px;z-index:9998;background:#fff;color:#0a3d91;border-radius:12px;padding:8px 12px;font-family:Arial,sans-serif;font-size:13px;box-shadow:0 2px 10px rgba(0,0,0,.25);max-width:45vw';
+kotak.innerHTML='<b>🟢 Online</b><div>'+nama+'</div>';
+document.body.appendChild(kotak);
+var ch=klien.channel('vobrol-online',{config:{presence:{key:nama}}});
+ch.on('presence',{event:'sync'},function(){
+var st=ch.presenceState(),daftar=[];
+Object.keys(st).forEach(function(k){daftar.push(k);});
+kotak.innerHTML='<b>🟢 Online ('+daftar.length+')</b>'+daftar.map(function(n){return '<div>🟢 '+n+'</div>';}).join('');
+});
+ch.subscribe(function(s){
+if(s==='SUBSCRIBED'){ch.track({nama:nama,waktu:Date.now()});}
+});
+})();
 </script></body></html>
 
     
