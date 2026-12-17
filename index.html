@@ -1681,6 +1681,26 @@ n.textContent=n.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'').re
 };
 new MutationObserver(sapuTandaRuang).observe(document.body,{childList:true,subtree:true});
 sapuTandaRuang();
+</script>
+<script>
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.indexOf('Pribadi')>-1&&!b.dataset.sudahBener){
+b.dataset.sudahBener='1';
+b.onclick=function(){
+var saya=prompt('Nama Pa sendiri:',localStorage.getItem('namaPribadiSaya')||'');
+if(!saya){return;}
+saya=saya.trim();
+localStorage.setItem('namaPribadiSaya',saya);
+var lawan=prompt('Chat pribadi sama siapa? Isi namanya:');
+if(!lawan){return;}
+var pasangan=[saya,lawan.trim()].sort().join('|');
+localStorage.setItem('ruangVobrol','Pribadi:'+pasangan);
+location.reload();
+};
+}
+});
+},700);
 </script></body></html>
 
     
