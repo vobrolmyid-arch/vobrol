@@ -404,6 +404,16 @@ judul.innerHTML='<div style="font-size:42px;font-weight:bold;color:#128c4a;lette
 judul.style.cssText='text-align:center;padding:18px 10px 6px 10px;';
 document.body.insertBefore(judul,document.body.firstChild);
 </script>
+<script>
+var semuaDiv=document.querySelectorAll('div');
+for(var i=0;i<semuaDiv.length;i++){
+if(semuaDiv[i].textContent.indexOf('💬 VOBROL')>=0){semuaDiv[i].remove();}
+}
+var banner=document.createElement('div');
+banner.innerHTML='<div style="display:flex;align-items:center;justify-content:center;gap:12px;"><div style="width:64px;height:64px;border:5px solid #fff;border-radius:50%;color:#fff;font-size:30px;font-weight:bold;display:flex;align-items:center;justify-content:center;">V<span style="font-size:20px;letter-spacing:2px;">|||</span></div><div style="text-align:left;"><div style="color:#fff;font-size:44px;font-weight:bold;line-height:1;">Vobrol</div><div style="color:#fff;font-size:15px;">Chat • Call • Video Call</div></div></div>';
+banner.style.cssText='background:#0b5cad;padding:22px 10px;margin:-8px -8px 14px -8px;';
+document.body.insertBefore(banner,document.body.firstChild);
+</script>
 </body></html>
 
     
