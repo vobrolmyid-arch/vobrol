@@ -1867,6 +1867,38 @@ if(n.dataset){n.dataset.baruMuncul='1';}
 });
 }).observe(document.body,{childList:true,subtree:true});
 })();
+</script>
+<script>
+(function(){
+var hitungan={},siap=false,kodeBaru='',waktuBaru=0;
+setTimeout(function(){siap=true;},5000);
+setInterval(function(){
+var sekarang={};
+var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var simpul;
+while(simpul=jalan.nextNode()){
+var m=simpul.textContent.match(/\[Panggil:([^\]]+)\]/);
+if(m){sekarang[m[1]]=(sekarang[m[1]]||0)+1;}
+}
+Object.keys(sekarang).forEach(function(kode){
+if(siap&&sekarang[kode]>(hitungan[kode]||0)){
+kodeBaru=kode;waktuBaru=Date.now();
+}
+hitungan[kode]=sekarang[kode];
+});
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+if(kodeBaru&&Date.now()-waktuBaru<25000&&ruang!=='Pribadi:'+kodeBaru){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()==='Angkat'&&b.offsetParent!==null){
+document.querySelectorAll('button').forEach(function(x){
+if(x.textContent.trim()==='Tolak'){x.click();}
+});
+kodeBaru='';
+}
+});
+}
+},300);
+})();
 </script></body></html>
 
     
