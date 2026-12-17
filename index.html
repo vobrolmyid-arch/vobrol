@@ -1601,6 +1601,25 @@ n.textContent=n.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'');
 }
 new MutationObserver(sapuTandaRuang).observe(document.body,{childList:true,subtree:true});
 sapuTandaRuang();
+</script>
+<script>
+setInterval(function(){
+document.querySelectorAll('input,textarea').forEach(function(k){
+if((k.placeholder||'').toLowerCase().indexOf('pesan')>-1){return;}
+if(k.value&&k.value.indexOf('[Ruang:')>-1){
+k.value=k.value.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'');
+k.dispatchEvent(new Event('input',{bubbles:true}));
+k.dispatchEvent(new Event('change',{bubbles:true}));
+}
+});
+for(var i=0;i<localStorage.length;i++){
+var kunci=localStorage.key(i);
+var isi=localStorage.getItem(kunci)||'';
+if(isi.indexOf('[Ruang:')>-1&&kunci!=='ruangVobrol'){
+localStorage.setItem(kunci,isi.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,''));
+}
+}
+},1000);
 </script></body></html>
 
     
