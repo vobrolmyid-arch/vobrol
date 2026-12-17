@@ -529,6 +529,34 @@ t.style.border='none';
 }
 });
 </script>
+<script>
+function warnaBiruMuda(){
+var tombolKirim=document.querySelectorAll('button');
+tombolKirim.forEach(function(t){
+if(t.textContent.trim()=='Kirim'){
+t.style.background='#38b6ff';
+t.style.color='#ffffff';
+t.style.border='none';
+}
+});
+var semuaDiv=document.querySelectorAll('div');
+semuaDiv.forEach(function(d){
+var warna=window.getComputedStyle(d).backgroundColor;
+var angka=warna.match(/\d+/g);
+if(angka && angka.length>=3){
+var r=parseInt(angka[0]);
+var g=parseInt(angka[1]);
+var b=parseInt(angka[2]);
+if(r>170 && g>225 && b<225 && g>r){
+d.style.background='#d9f2ff';
+d.style.color='#000000';
+}
+}
+});
+}
+warnaBiruMuda();
+setInterval(warnaBiruMuda,500);
+</script>
 </body></html>
 
     
