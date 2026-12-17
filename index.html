@@ -1470,6 +1470,41 @@ k.dispatchEvent(new Event('input',{bubbles:true}));
 }
 });
 };
+</script>
+<script>
+tempelTandaRuang=function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+var kolom=null;
+document.querySelectorAll('textarea,input[type=text],input:not([type])').forEach(function(k){
+if(k.value&&k.value.trim()&&(k.placeholder||'').toLowerCase().indexOf('pesan')>-1){kolom=k;}
+});
+if(!kolom){
+var semua=document.querySelectorAll('textarea,input[type=text],input:not([type])');
+kolom=semua[semua.length-1];
+}
+if(kolom&&kolom.value.trim()&&kolom.value.indexOf('[Ruang:')<0){
+kolom.value='[Ruang:'+ruang+'] '+kolom.value;
+kolom.dispatchEvent(new Event('input',{bubbles:true}));
+}
+};
+setInterval(function(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+document.querySelectorAll('div,li,p,span').forEach(function(d){
+var t=d.textContent||'';
+var semua=t.match(/\[Ruang:(Umum|Keluarga|Teman)\]/g);
+if(!semua||t.length>600){return;}
+var terakhir=semua[semua.length-1].match(/\[Ruang:(Umum|Keluarga|Teman)\]/)[1];
+var wadah=d;
+while(wadah.parentElement&&wadah.parentElement.textContent.length<600&&wadah.parentElement.tagName!=='BODY'){
+wadah=wadah.parentElement;
+}
+wadah.dataset.ruangPesan=terakhir;
+wadah.style.display=(terakhir===ruang)?'':'none';
+d.childNodes.forEach(function(n){
+if(n.nodeType===3){n.textContent=n.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'');}
+});
+});
+},600);
 </script></body></html>
 
     
