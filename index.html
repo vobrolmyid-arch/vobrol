@@ -414,6 +414,49 @@ banner.innerHTML='<div style="display:flex;align-items:center;justify-content:ce
 banner.style.cssText='background:#0b5cad;padding:22px 10px;margin:-8px -8px 14px -8px;';
 document.body.insertBefore(banner,document.body.firstChild);
 </script>
+<script>
+var divLama=document.querySelectorAll('div');
+for(var i=divLama.length-1;i>=0;i--){
+if(divLama[i].textContent.indexOf('Chat • Call • Video Call')>=0&&divLama[i].textContent.indexOf('Vobrol')>=0){divLama[i].remove();}
+}
+var banner2=document.createElement('div');
+banner2.innerHTML=[STRIPPED 768 bytes];
+banner2.style.cssText='background:#0b5cad;padding:20px 10px;margin:-8px -8px 14px -8px;';
+document.body.insertBefore(banner2,document.body.firstChild);
+</script>
+<script>
+var divLama2=document.querySelectorAll('div');
+for(var i=divLama2.length-1;i>=0;i--){
+if(divLama2[i].textContent.indexOf('Chat • Call • Video Call')>=0){divLama2[i].remove();}
+}
+var banner3=document.createElement('div');
+banner3.style.cssText='background:#0b5cad;padding:20px 10px;margin:-8px -8px 14px -8px;display:flex;align-items:center;justify-content:center;gap:14px;';
+var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg.setAttribute('width','86');svg.setAttribute('height','86');svg.setAttribute('viewBox','0 0 100 100');
+var path=document.createElementNS('http://www.w3.org/2000/svg','path');
+path.setAttribute('d','M50 8 a38 38 0 1 1 -24 68 L18 92 L24 72 A38 38 0 0 1 50 8 Z');
+path.setAttribute('fill','none');path.setAttribute('stroke','#fff');path.setAttribute('stroke-width','6');path.setAttribute('stroke-linejoin','round');
+svg.appendChild(path);
+var teksV=document.createElementNS('http://www.w3.org/2000/svg','text');
+teksV.setAttribute('x','30');teksV.setAttribute('y','62');teksV.setAttribute('fill','#fff');teksV.setAttribute('font-size','36');teksV.setAttribute('font-weight','bold');teksV.textContent='V';
+svg.appendChild(teksV);
+[[58,38,24],[67,32,36],[76,42,16]].forEach(function(b){
+var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+r.setAttribute('x',b[0]);r.setAttribute('y',b[1]);r.setAttribute('width','5');r.setAttribute('height',b[2]);r.setAttribute('rx','2');r.setAttribute('fill','#fff');
+svg.appendChild(r);
+});
+banner3.appendChild(svg);
+var kanan=document.createElement('div');
+var namaApp=document.createElement('div');
+namaApp.textContent='Vobrol';
+namaApp.style.cssText='color:#fff;font-size:48px;font-weight:bold;line-height:1;';
+var subApp=document.createElement('div');
+subApp.textContent='Chat • Call • Video Call';
+subApp.style.cssText='color:#fff;font-size:16px;margin-top:4px;';
+kanan.appendChild(namaApp);kanan.appendChild(subApp);
+banner3.appendChild(kanan);
+document.body.insertBefore(banner3,document.body.firstChild);
+</script>
 </body></html>
 
     
