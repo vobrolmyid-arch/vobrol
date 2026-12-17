@@ -321,6 +321,16 @@ else if(p=='iphone')mainNada([1568],0.15);
 else if(p=='samsung')mainNada([1568,1318,1568,2093],0.14);
 }
 </script>
+<script>
+function bunyiPilihan(){
+var p=localStorage.getItem('vobrol_nada')||'vobrol';
+if(p!='diam'&&navigator.vibrate){navigator.vibrate([200,100,200]);}
+if(p=='vobrol')mainNada([784,988,1318],0.12);
+else if(p=='wa')mainNada([1318,1046],0.15);
+else if(p=='iphone')mainNada([1568],0.15);
+else if(p=='samsung')mainNada([1568,1318,1568,2093],0.14);
+}
+</script>
 </body></html>
 
     
