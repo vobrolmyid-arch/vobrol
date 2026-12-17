@@ -1816,6 +1816,57 @@ document.body.appendChild(label);
 }
 label.textContent='Ruang: '+(localStorage.getItem('ruangVobrol')||'Umum');
 },700);
+</script><script>
+(function(){
+var kodeBaru='',waktuBaru=0;
+setInterval(function(){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()==='Terima'){b.textContent='Angkat';}
+if(b.textContent.trim()==='Tutup'){b.textContent='Tolak';}
+});
+var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var simpul;
+while(simpul=jalan.nextNode()){
+var m=simpul.textContent.match(/\[Panggil:([^\]]+)\]/);
+if(m){
+var gelembung=simpul.parentElement;
+for(var i=0;i<2;i++){
+if(gelembung&&gelembung.parentElement&&(gelembung.parentElement.textContent||'').length<200){
+gelembung=gelembung.parentElement;
+}
+}
+if(gelembung){
+if(!gelembung.dataset.sudahPanggil){
+gelembung.dataset.sudahPanggil='1';
+if(gelembung.dataset.baruMuncul){kodeBaru=m[1];waktuBaru=Date.now();}
+}
+gelembung.style.display='none';
+}
+}
+}
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+if(kodeBaru&&Date.now()-waktuBaru<25000&&ruang!=='Pribadi:'+kodeBaru){
+document.querySelectorAll('button').forEach(function(b){
+if(b.textContent.trim()==='Angkat'&&b.offsetParent!==null){
+document.querySelectorAll('button').forEach(function(x){
+if(x.textContent.trim()==='Tolak'){x.click();}
+});
+kodeBaru='';
+}
+});
+}
+},200);
+new MutationObserver(function(daftar){
+daftar.forEach(function(d){
+d.addedNodes.forEach(function(n){
+if(n.nodeType===1){
+n.querySelectorAll&&n.querySelectorAll('*').forEach(function(el){el.dataset.baruMuncul='1';});
+if(n.dataset){n.dataset.baruMuncul='1';}
+}
+});
+});
+}).observe(document.body,{childList:true,subtree:true});
+})();
 </script></body></html>
 
     
