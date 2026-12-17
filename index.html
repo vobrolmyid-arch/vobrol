@@ -78,6 +78,12 @@ for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;h+="<p><b>"+(r.data[
 document.getElementById('chatList').innerHTML=h;
 }
 </script>
+<script>
+async function doLogout(){
+await supabase.auth.signOut();
+location.href="/?v=943";
+}
+</script>
 </body></html>
 
     
