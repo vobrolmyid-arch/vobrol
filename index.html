@@ -1067,6 +1067,20 @@ return asliMuat.apply(this,arguments);
 };
 }
 </script>
+<script>
+var topBiru=document.querySelector('.top');
+if(topBiru)topBiru.style.background='#0b5cad';
+if(typeof bannerFinal!=='undefined'){
+bannerFinal.style.padding='14px 10px';
+var svgKecil=bannerFinal.querySelector('svg');
+if(svgKecil){svgKecil.setAttribute('width','72');svgKecil.setAttribute('height','72');}
+var divBanner=bannerFinal.querySelectorAll('div');
+for(var i=0;i<divBanner.length;i++){
+if(divBanner[i].textContent==='Vobrol')divBanner[i].style.fontSize='38px';
+if(divBanner[i].textContent.indexOf('Chat')>-1)divBanner[i].style.fontSize='15px';
+}
+}
+</script>
 </body></html>
 
     
