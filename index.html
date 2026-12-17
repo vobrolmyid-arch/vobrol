@@ -1505,6 +1505,13 @@ if(n.nodeType===3){n.textContent=n.textContent.replace(/\[Ruang:(Umum|Keluarga|T
 });
 });
 },600);
+</script>
+<script>
+var idIntervalTerakhir=setInterval(function(){},100000);
+for(var i=idIntervalTerakhir-8;i<idIntervalTerakhir;i++){clearInterval(i);}
+document.querySelectorAll('div,li,p,span').forEach(function(d){
+if(d.style.display==='none'&&d.textContent.indexOf('[Ruang:')>-1){d.style.display='';}
+});
 </script></body></html>
 
     
