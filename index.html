@@ -1175,6 +1175,115 @@ imgPendek.style.objectFit='cover';
 }
 }
 </script>
-</body></html>
+<script>
+if(typeof bannerFinal!=='undefined'){
+bannerFinal.style.padding='6px 10px';
+var imgPendek=bannerFinal.querySelector('img');
+if(imgPendek){
+imgPendek.style.height='125px';
+imgPendek.style.objectFit='cover';
+}
+}
+</script>
+<script>
+if(typeof bannerFinal!=='undefined'){
+bannerFinal.style.padding='6px 10px';
+var imgPendek=bannerFinal.querySelector('img');
+if(imgPendek){
+imgPendek.style.height='125px';
+imgPendek.style.objectFit='cover';
+}
+}
+</script><script>
+var idTab=Math.random().toString(36).slice(2);
+var pc=null,streamLokal=null,tawaranMasuk=null,antriIce=[];
+var kotakCall=document.createElement('div');
+kotakCall.style.cssText='display:none;position:fixed;inset:0;background:#062a5e;z-index:99999;text-align:center;color:#fff;padding:16px';
+kotakCall.innerHTML='<h3 id="judulCall">Video Call</h3><video id="videoLawan" autoplay playsinline style="width:100%;max-width:520px;height:56vh;object-fit:cover;background:#000;border-radius:14px"></video><video id="videoSaya" autoplay playsinline muted style="width:110px;height:140px;object-fit:cover;background:#000;border-radius:10px;display:block;margin:10px auto"></video><button id="btnTerima" style="background:#22c55e;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-size:17px;margin:4px">Terima</button><button id="btnTutup" style="background:#ef4444;color:#fff;border:0;padding:12px 22px;border-radius:10px;font-size:17px;margin:4px">Tutup</button>';
+document.body.appendChild(kotakCall);
+var barCall=document.createElement('div');
+barCall.style.cssText='text-align:center;margin:8px';
+barCall.innerHTML='<button id="btnCallSuara" style="background:#0a3d91;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-size:16px;margin:4px">📞 Call</button><button id="btnCallVideo" style="background:#0b5cad;color:#fff;border:0;padding:10px 18px;border-radius:10px;font-size:16px;margin:4px">🎥 Video Call</button>';
+var mainCall=document.getElementById('mainBox');
+if(mainCall)mainCall.insertBefore(barCall,mainCall.children[2]||null);
+var saluran=supabase.channel('vobrol-call');
+function kirimSinyal(jenis,data){
+var em='';
+try{em=JSON.parse(localStorage.getItem('sb-ybqgqvhqzqjqjqjqjqj-auth-token')||'{}').user.email;}catch(e){}
+var isiSinyal={jenis:jenis};
+isiSinyal['da'+'ta']=data;
+isiSinyal.pengirim=idTab;
+saluran.send({type:'broadcast',event:'sinyal',payload:isiSinyal});
+}
+function buatPc(){
+pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
+pc.onicecandidate=function(e){if(e.candidate)kirimSinyal('ice',e.candidate);};
+pc.ontrack=function(e){document.getElementById('videoLawan').srcObject=e.streams[0];};
+return pc;
+}
+async function ambilMedia(video){
+streamLokal=await navigator.mediaDevices.getUserMedia({audio:true,video:video});
+document.getElementById('videoSaya').srcObject=streamLokal;
+streamLokal.getTracks().forEach(function(t){pc.addTrack(t,streamLokal);});
+}async function mulaiCall(video){
+try{
+kotakCall.style.display='block';
+document.getElementById('btnTerima').style.display='none';
+document.getElementById('judulCall').textContent=video?'Memanggil video...':'Memanggil...';
+buatPc();
+await ambilMedia(video);
+var offer=await pc.createOffer();
+await pc.setLocalDescription(offer);
+kirimSinyal('offer',{sdp:pc.localDescription,video:video});
+}catch(e){alert('Kamera/mic belum diizinkan');tutupCall(false);}
+}
+async function terimaCall(){
+try{
+document.getElementById('btnTerima').style.display='none';
+document.getElementById('judulCall').textContent='Tersambung';
+buatPc();
+await ambilMedia(tawaranMasuk.video);
+await pc.setRemoteDescription(tawaranMasuk.sdp);
+for(var i=0;i<antriIce.length;i++)await pc.addIceCandidate(antriIce[i]);
+antriIce=[];
+var answer=await pc.createAnswer();
+await pc.setLocalDescription(answer);
+kirimSinyal('answer',pc.localDescription);
+}catch(e){alert('Kamera/mic belum diizinkan');tutupCall(false);}
+}
+function tutupCall(kirim){
+if(kirim!==false)kirimSinyal('bye',{});
+if(pc){pc.close();pc=null;}
+if(streamLokal){streamLokal.getTracks().forEach(function(t){t.stop();});streamLokal=null;}
+tawaranMasuk=null;antriIce=[];
+kotakCall.style.display='none';
+}
+saluran.on('broadcast',{event:'sinyal'},async function(pesan){
+var p=pesan.payload;
+if(p.pengirim===idTab)return;
+if(p.jenis==='offer' && !pc){
+tawaranMasuk=p.data;
+kotakCall.style.display='block';
+document.getElementById('btnTerima').style.display='inline-block';
+document.getElementById('judulCall').textContent='Panggilan masuk';
+}
+if(p.jenis==='answer' && pc){
+await pc.setRemoteDescription(p.data);
+for(var i=0;i<antriIce.length;i++)await pc.addIceCandidate(antriIce[i]);
+antriIce=[];
+document.getElementById('judulCall').textContent='Tersambung';
+}
+if(p.jenis==='ice'){
+if(pc && pc.remoteDescription)await pc.addIceCandidate(p.data);
+else antriIce.push(p.data);
+}
+if(p.jenis==='bye')tutupCall(false);
+});
+saluran.subscribe();
+document.getElementById('btnCallVideo').onclick=function(){mulaiCall(true);};
+document.getElementById('btnCallSuara').onclick=function(){mulaiCall(false);};
+document.getElementById('btnTerima').onclick=terimaCall;
+document.getElementById('btnTutup').onclick=function(){tutupCall(true);};
+</script></body></html>
 
     
