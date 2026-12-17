@@ -139,6 +139,17 @@ box.innerHTML=h;
 box.scrollTop=box.scrollHeight;
 }
 </script>
+<script>
+async function doMuat(){
+var r=await supabase.from('messages').select('*').order('created_at',{ascending:true});
+if(r.error||!r.data)return;
+var h="";
+for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;var n=(r.data[i].email||"").split("@")[0];var d=new Date(r.data[i].created_at);var jam=("0"+d.getHours()).slice(-2)+"."+("0"+d.getMinutes()).slice(-2);h+="<p><b>"+n+" • "+jam+":</b><br>"+r.data[i].isi+"</p>";}
+var box=document.getElementById('chatList');
+box.innerHTML=h;
+box.scrollTop=box.scrollHeight;
+}
+</script>
 </body></html>
 
     
