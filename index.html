@@ -84,6 +84,16 @@ await supabase.auth.signOut();
 location.href="/?v=943";
 }
 </script>
+<script>
+async function doDaftar(){
+var e=document.getElementById('email').value;
+var p=document.getElementById('password').value;
+if(!e||!p){alert("Isi email + password dulu bro!");return;}
+var r=await supabase.auth.signUp({email:e,password:p});
+if(r.error){alert("GAGAL DAFTAR: "+r.error.message);return;}
+alert("BERHASIL DAFTAR! Sekarang klik Masuk bro!");
+}
+</script>
 </body></html>
 
     
