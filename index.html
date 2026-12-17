@@ -469,6 +469,41 @@ for(var j=1;j<semuaBiru.length;j++){
 semuaBiru[j].remove();
 }
 </script>
+<script>
+var divSemua2=document.querySelectorAll('div');
+for(var i=divSemua2.length-1;i>=0;i--){
+if(window.getComputedStyle(divSemua2[i]).backgroundColor=='rgb(11, 92, 173)'){
+divSemua2[i].remove();
+}
+}
+var bannerFinal=document.createElement('div');
+bannerFinal.style.cssText='background:#0b5cad;padding:26px 10px;margin:-8px -8px 14px -8px;display:flex;align-items:center;justify-content:center;gap:16px;';
+var svg2=document.createElementNS('http://www.w3.org/2000/svg','svg');
+svg2.setAttribute('width','110');svg2.setAttribute('height','110');svg2.setAttribute('viewBox','0 0 100 100');
+var path2=document.createElementNS('http://www.w3.org/2000/svg','path');
+path2.setAttribute('d','M52 6 a40 40 0 1 1 -28 72 L14 94 L20 74 A40 40 0 0 1 52 6 Z');
+path2.setAttribute('fill','none');path2.setAttribute('stroke','#fff');path2.setAttribute('stroke-width','5');path2.setAttribute('stroke-linejoin','round');path2.setAttribute('stroke-linecap','round');
+svg2.appendChild(path2);
+var teksV2=document.createElementNS('http://www.w3.org/2000/svg','text');
+teksV2.setAttribute('x','26');teksV2.setAttribute('y','64');teksV2.setAttribute('fill','#fff');teksV2.setAttribute('font-size','38');teksV2.setAttribute('font-weight','bold');teksV2.setAttribute('font-family','Arial');teksV2.textContent='V';
+svg2.appendChild(teksV2);
+[[56,36,28],[65,30,40],[74,40,20]].forEach(function(b){
+var r2=document.createElementNS('http://www.w3.org/2000/svg','rect');
+r2.setAttribute('x',b[0]);r2.setAttribute('y',b[1]);r2.setAttribute('width','5');r2.setAttribute('height',b[2]);r2.setAttribute('rx','2');r2.setAttribute('fill','#fff');
+svg2.appendChild(r2);
+});
+bannerFinal.appendChild(svg2);
+var kanan2=document.createElement('div');
+var namaApp2=document.createElement('div');
+namaApp2.textContent='Vobrol';
+namaApp2.style.cssText='color:#fff;font-size:56px;font-weight:bold;line-height:1;font-family:Arial;';
+var subApp2=document.createElement('div');
+subApp2.textContent='Chat • Call • Video Call';
+subApp2.style.cssText='color:#fff;font-size:17px;margin-top:6px;font-family:Arial;';
+kanan2.appendChild(namaApp2);kanan2.appendChild(subApp2);
+bannerFinal.appendChild(kanan2);
+document.body.insertBefore(bannerFinal,document.body.firstChild);
+</script>
 </body></html>
 
     
