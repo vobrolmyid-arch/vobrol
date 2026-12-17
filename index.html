@@ -872,6 +872,17 @@ kotak.scrollTop=sebelum;
 }
 };
 </script>
+<script>
+var doMuatAsli2=doMuat;
+doMuat=async function(){
+var kotak2=document.getElementById('chatList');
+if(kotak2 && kotak2.scrollHeight>kotak2.clientHeight+150){
+var jarakBawah=kotak2.scrollHeight-kotak2.scrollTop-kotak2.clientHeight;
+if(jarakBawah>=150)return;
+}
+await doMuatAsli2();
+};
+</script>
 </body></html>
 
     
