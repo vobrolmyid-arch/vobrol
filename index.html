@@ -824,6 +824,42 @@ if(Date.now()<window.tahanTurunSampai && gerak>0)return;
 return asliElemScrollBy.apply(this,arguments);
 };
 </script>
+<script>
+var kotakChat=document.getElementById('chatList');
+if(kotakChat){
+var posisiSimpan=0;
+var lagiDiBawah=true;
+var asliScrollTopKotak=Object.getOwnPropertyDescriptor(Element.prototype,'scrollTop');
+var asliInnerHTML=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
+kotakChat.addEventListener('scroll',function(){
+posisiSimpan=asliScrollTopKotak.get.call(kotakChat);
+lagiDiBawah=(kotakChat.scrollHeight-posisiSimpan-kotakChat.clientHeight<150);
+});
+Object.defineProperty(kotakChat,'innerHTML',{
+get:function(){return asliInnerHTML.get.call(this);},
+set:function(nilai){
+var sebelum=asliScrollTopKotak.get.call(this);
+var diBawah=(this.scrollHeight-sebelum-this.clientHeight<150);
+asliInnerHTML.set.call(this,nilai);
+if(!diBawah){
+asliScrollTopKotak.set.call(this,sebelum);
+posisiSimpan=sebelum;
+lagiDiBawah=false;
+}
+}
+});
+Object.defineProperty(kotakChat,'scrollTop',{
+get:function(){return asliScrollTopKotak.get.call(this);},
+set:function(nilai){
+if(!lagiDiBawah && nilai>=this.scrollHeight-5){
+asliScrollTopKotak.set.call(this,posisiSimpan);
+return;
+}
+asliScrollTopKotak.set.call(this,nilai);
+}
+});
+}
+</script>
 </body></html>
 
     
