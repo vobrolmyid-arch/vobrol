@@ -65,6 +65,19 @@ document.getElementById('chatList').innerHTML=h;
 }
 setInterval(function(){if(document.getElementById('mainBox').style.display!="none")doMuat();},3000);
 </script>
+<style>
+#chatList{text-align:left;max-height:320px;overflow:auto;margin:10px 0}
+#chatList p{background:#dcf8c6;padding:8px 10px;border-radius:12px;margin:6px 0;word-wrap:break-word;font-size:14px}
+</style>
+<script>
+async function doMuat(){
+var r=await supabase.from('messages').select('*').order('created_at',{ascending:true});
+if(r.error||!r.data)return;
+var h="";
+for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;h+="<p><b>"+(r.data[i].email||"")+":</b><br>"+r.data[i].isi+"</p>";}
+document.getElementById('chatList').innerHTML=h;
+}
+</script>
 </body></html>
 
     
