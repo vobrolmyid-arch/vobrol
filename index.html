@@ -36,6 +36,14 @@ var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 }
 
 </script>
+<script>
+function doKirim(){
+var e=document.getElementById('chatMsg').value;
+if(!e)return;
+document.getElementById('chatList').innerHTML+="<p>"+e+"</p>";
+document.getElementById('chatMsg').value="";
+}
+</script>
 </body></html>
 
     
