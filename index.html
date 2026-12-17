@@ -883,6 +883,17 @@ if(jarakBawah>=150)return;
 await doMuatAsli2();
 };
 </script>
+<script>
+var doMuatAsli3=doMuat;
+doMuat=async function(){
+var kotak3=document.getElementById('chatList');
+if(kotak3 && kotak3.scrollHeight>kotak3.clientHeight+20){
+var jarakBawah3=kotak3.scrollHeight-kotak3.scrollTop-kotak3.clientHeight;
+if(jarakBawah3>20)return;
+}
+await doMuatAsli3();
+};
+</script>
 </body></html>
 
     
