@@ -998,6 +998,32 @@ kotakBukti.scrollTop=posisiBukti;
 },50);
 }
 </script>
+<script>
+var kotakTerakhir=document.getElementById('chatList');
+if(kotakTerakhir){
+var posisiTerakhir=null;
+var waktuGulirTurun=0;
+document.addEventListener('wheel',function(e){
+if(e.deltaY>0)waktuGulirTurun=Date.now();
+},{passive:true});
+document.addEventListener('touchmove',function(){
+waktuGulirTurun=Date.now();
+},{passive:true});
+kotakTerakhir.addEventListener('scroll',function(){
+var jarakTerakhir=kotakTerakhir.scrollHeight-kotakTerakhir.scrollTop-kotakTerakhir.clientHeight;
+if(jarakTerakhir>20){
+posisiTerakhir=Math.round(kotakTerakhir.scrollTop);
+}else if(Date.now()-waktuGulirTurun<1000){
+posisiTerakhir=null;
+}
+});
+setInterval(function(){
+if(posisiTerakhir!==null && Math.abs(kotakTerakhir.scrollTop-posisiTerakhir)>2){
+kotakTerakhir.scrollTop=posisiTerakhir;
+}
+},50);
+}
+</script>
 </body></html>
 
     
