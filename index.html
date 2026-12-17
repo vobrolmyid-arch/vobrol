@@ -94,6 +94,11 @@ if(r.error){alert("GAGAL DAFTAR: "+r.error.message);return;}
 alert("BERHASIL DAFTAR! Sekarang klik Masuk bro!");
 }
 </script>
+<script>
+document.addEventListener('keydown',function(e){
+if(e.key=='Enter'&&e.target.placeholder&&e.target.placeholder.indexOf('Tulis')>=0){doKirim();}
+});
+</script>
 </body></html>
 
     
