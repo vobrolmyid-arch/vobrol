@@ -108,6 +108,26 @@ for(var i=0;i<r.data.length;i++){if(!r.data[i].isi)continue;var n=(r.data[i].ema
 document.getElementById('chatList').innerHTML=h;
 }
 </script>
+<script>
+var kotakNama=document.createElement('input');
+kotakNama.id='namaKu';
+kotakNama.placeholder='Nama / User ID kamu...';
+kotakNama.value=localStorage.getItem('vobrol_nama')||'';
+kotakNama.style.cssText='width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc;box-sizing:border-box';
+kotakNama.oninput=function(){localStorage.setItem('vobrol_nama',kotakNama.value.trim());};
+document.getElementById('chatList').parentNode.insertBefore(kotakNama,document.getElementById('chatList'));
+async function doKirim(){
+var inp=document.querySelector('input[placeholder*="Tulis"]');
+var isi=inp.value.trim();
+if(!isi)return;
+var u=await supabase.auth.getUser();
+var nama=localStorage.getItem('vobrol_nama')||(u.data.user?u.data.user.email:'');
+var r=await supabase.from('messages').insert({email:nama,isi:isi});
+if(r.error){alert('GAGAL KIRIM: '+r.error.message);return;}
+inp.value='';
+doMuat();
+}
+</script>
 </body></html>
 
     
