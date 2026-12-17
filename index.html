@@ -904,6 +904,19 @@ var gayaGambarTetap=document.createElement('style');
 gayaGambarTetap.textContent='#chatList img{height:200px!important;width:260px!important;max-width:100%!important;object-fit:contain!important;display:block!important;background:#e8f6ff!important;}';
 document.head.appendChild(gayaGambarTetap);
 </script>
+<script>
+var alatUkur=document.createElement('div');
+alatUkur.style.cssText='position:fixed;left:8px;bottom:8px;background:#000;color:#0f0;font-size:14px;padding:8px;z-index:9999;border-radius:8px;';
+document.body.appendChild(alatUkur);
+setInterval(function(){
+var k=document.getElementById('chatList');
+if(k){
+alatUkur.textContent='UKUR scrollHeight='+k.scrollHeight+' clientHeight='+k.clientHeight+' scrollTop='+Math.round(k.scrollTop);
+}else{
+alatUkur.textContent='UKUR chatList tidak ketemu';
+}
+},500);
+</script>
 </body></html>
 
     
