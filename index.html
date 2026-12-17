@@ -1373,6 +1373,18 @@ ch.subscribe(function(s){
 if(s==='SUBSCRIBED'){ch.track({nama:nama,waktu:Date.now()});}
 });
 })();
+</script>
+<script>
+setInterval(function(){
+var kotakOnline=null;
+document.querySelectorAll('div').forEach(function(d){
+if(d.style.position==='fixed'&&d.textContent.indexOf('Online')>-1){kotakOnline=d;}
+});
+if(!kotakOnline){return;}
+var kolomSandi=document.querySelector('input[type=password]');
+var lagiLogin=kolomSandi&&kolomSandi.offsetParent!==null;
+kotakOnline.style.display=lagiLogin?'none':'block';
+},500);
 </script></body></html>
 
     
