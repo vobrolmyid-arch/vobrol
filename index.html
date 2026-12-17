@@ -1572,6 +1572,35 @@ simpul.textContent=simpul.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s
 });
 };
 setTimeout(saringRuangTenang,1200);
+</script>
+<script>
+function sapuTandaRuang(){
+var ruang=localStorage.getItem('ruangVobrol')||'Umum';
+var jalan=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+var daftar=[];
+var simpul;
+while(simpul=jalan.nextNode()){
+if(simpul.textContent.indexOf('[Ruang:')>-1){daftar.push(simpul);}
+}
+daftar.forEach(function(n){
+var gelembung=n.parentElement;
+for(var i=0;i<3;i++){
+if(gelembung&&gelembung.parentElement&&(gelembung.parentElement.textContent||'').length<300){
+gelembung=gelembung.parentElement;
+}
+}
+if(gelembung){
+var semua=(gelembung.textContent||'').match(/\[Ruang:(Umum|Keluarga|Teman)\]/g);
+if(semua){
+var terakhir=semua[semua.length-1].match(/\[Ruang:(Umum|Keluarga|Teman)\]/)[1];
+gelembung.style.display=(terakhir===ruang)?'':'none';
+}
+}
+n.textContent=n.textContent.replace(/\[Ruang:(Umum|Keluarga|Teman)\]\s*/g,'');
+});
+}
+new MutationObserver(sapuTandaRuang).observe(document.body,{childList:true,subtree:true});
+sapuTandaRuang();
 </script></body></html>
 
     
