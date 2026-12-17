@@ -1132,6 +1132,39 @@ imgPas.style.maskImage='radial-gradient(ellipse 72% 72% at center, black 62%, tr
 }
 }
 </script>
+<script>
+if(typeof bannerFinal!=='undefined'){
+bannerFinal.style.background='#0a3d91';
+var imgBening=bannerFinal.querySelector('img');
+if(imgBening && !imgBening.dataset.bening){
+imgBening.dataset.bening='1';
+imgBening.style.webkitMaskImage='none';
+imgBening.style.maskImage='none';
+var beningkan=function(){
+try{
+var kanvas=document.createElement('canvas');
+kanvas.width=imgBening.naturalWidth;
+kanvas.height=imgBening.naturalHeight;
+var ctx=kanvas.getContext('2d');
+ctx.drawImage(imgBening,0,0);
+var data=ctx.getImageData(0,0,kanvas.width,kanvas.height);
+var px=data.data;
+for(var i=0;i<px.length;i+=4){
+var m=Math.min(px[i],px[i+1]);
+var a=(m-30)/180;
+if(a<0)a=0;
+if(a>1)a=1;
+px[i]=255;px[i+1]=255;px[i+2]=255;px[i+3]=a*255;
+}
+ctx.putImageData(data,0,0);
+imgBening.src=kanvas.toDataURL('image/png');
+}catch(e){}
+};
+if(imgBening.complete && imgBening.naturalWidth)beningkan();
+else imgBening.onload=beningkan;
+}
+}
+</script>
 </body></html>
 
     
