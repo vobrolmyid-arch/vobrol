@@ -1918,6 +1918,10 @@ kodeBaru='';
 <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center">
 <span>📳 Getar</span>
 <input type="checkbox" id="setGetar" checked style="width:20px;height:20px">
+</div><div style="text-align:center;margin-top:24px">
+<img id="fotoProfilPanel" style="width:80px;height:80px;border-radius:50%;object-fit:cover;background:#ddd">
+<br>
+<label style="display:inline-block;margin-top:10px;background:#0a7cff;color:#fff;padding:8px 14px;border-radius:8px;cursor:pointer">📷 Ganti foto<input type="file" id="pilihFoto" accept="image/*" style="display:none"></label>
 </div>
 <div style="margin-top:24px;border-top:1px solid #ddd;padding-top:20px">
 <div>👤 Ganti nama</div>
@@ -1938,7 +1942,18 @@ el.onchange=function(){localStorage.setItem(kunci,el.checked?'nyala':'mati');};
 }
 simpan('setSuara','vobrol_suara');
 simpan('setGetar','vobrol_getar');
-document.getElementById('simpanNama').onclick=async function(){
+document.getElementById('pilihFoto').onchange=async function(){
+var file=this.files[0];
+if(!file)return;
+var user=(await supabase.auth.getUser()).data.user;
+var path=user.id+'.jpg';
+var up=await supabase.storage.from('lampiran').upload(path,file,{upsert:true});
+if(up.error){alert('Gagal upload: '+up.error.message);return;}
+var url=supabase.storage.from('lampiran').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+var hasil=await supabase.from('profiles').update({avatar_url:url}).eq('id',user.id);
+if(hasil.error){alert('Gagal simpan: '+hasil.error.message);}
+else{document.getElementById('fotoProfilPanel').src=url;alert('Foto profil diganti, refresh halamannya ya');}
+};document.getElementById('simpanNama').onclick=async function(){
 var namaBaru=document.getElementById('setNama').value.trim();
 if(!namaBaru){alert('Isi nama barunya dulu');return;}
 var user=(await supabase.auth.getUser()).data.user;
