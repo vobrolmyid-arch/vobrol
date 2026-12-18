@@ -1900,6 +1900,44 @@ kodeBaru='';
 }
 },300);
 })();
+</script>
+<button id="btnPengaturan" style="position:fixed;top:10px;right:10px;z-index:9998;background:rgba(255,255,255,.2);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:20px">⚙️</button>
+<div id="panelPengaturan" style="position:fixed;top:0;right:-320px;width:300px;max-width:85vw;height:100%;background:#fff;color:#111;z-index:9999;box-shadow:-2px 0 12px rgba(0,0,0,.3);transition:right .3s;padding:20px;box-sizing:border-box;font-family:sans-serif">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h3 style="margin:0">⚙️ Pengaturan</h3>
+<button id="tutupPengaturan" style="background:none;border:0;font-size:20px">✕</button>
+</div>
+<div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center">
+<span>🔔 Suara notifikasi</span>
+<input type="checkbox" id="setSuara" checked style="width:20px;height:20px">
+</div>
+<div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center">
+<span>🌙 Tema gelap</span>
+<input type="checkbox" id="setGelap" style="width:20px;height:20px">
+</div>
+<div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center">
+<span>📳 Getar</span>
+<input type="checkbox" id="setGetar" checked style="width:20px;height:20px">
+</div>
+</div>
+<script>
+(function(){
+var panel=document.getElementById('panelPengaturan');
+document.getElementById('btnPengaturan').onclick=function(){panel.style.right='0';};
+document.getElementById('tutupPengaturan').onclick=function(){panel.style.right='-320px';};
+function simpan(id,kunci){
+var el=document.getElementById(id);
+el.checked=localStorage.getItem(kunci)!=='mati';
+el.onchange=function(){localStorage.setItem(kunci,el.checked?'nyala':'mati');};
+}
+simpan('setSuara','vobrol_suara');
+simpan('setGetar','vobrol_getar');
+var gelap=document.getElementById('setGelap');
+gelap.checked=localStorage.getItem('vobrol_gelap')==='nyala';
+function pakaiGelap(){document.body.style.filter=gelap.checked?'invert(1) hue-rotate(180deg)':'';}
+pakaiGelap();
+gelap.onchange=function(){localStorage.setItem('vobrol_gelap',gelap.checked?'nyala':'mati');pakaiGelap();};
+})();
 </script></body></html>
 
     
