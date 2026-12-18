@@ -1950,15 +1950,13 @@ var path=user.id+'.jpg';
 var up=await supabase.storage.from('lampiran').upload(path,file,{upsert:true});
 if(up.error){alert('Gagal upload: '+up.error.message);return;}
 var url=supabase.storage.from('lampiran').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
-var hasil=await supabase.from('profiles').update({avatar_url:url}).eq('id',user.id);
-if(hasil.error){alert('Gagal simpan: '+hasil.error.message);}
+var hasil=await supabase.from('profiles').upsert({id:user.id,email:user.email,avatar_url:url});if(hasil.error){alert('Gagal simpan: '+hasil.error.message);}
 else{document.getElementById('fotoProfilPanel').src=url;alert('Foto profil diganti, refresh halamannya ya');}
 };document.getElementById('simpanNama').onclick=async function(){
 var namaBaru=document.getElementById('setNama').value.trim();
 if(!namaBaru){alert('Isi nama barunya dulu');return;}
 var user=(await supabase.auth.getUser()).data.user;
-var hasil=await supabase.from('profiles').update({display_name:namaBaru}).eq('id',user.id);
-if(hasil.error){alert('Gagal: '+hasil.error.message);}
+var hasil=await supabase.from('profiles').upsert({id:user.id,email:user.email,display_name:namaBaru});if(hasil.error){alert('Gagal: '+hasil.error.message);}
 else{alert('Nama diganti jadi '+namaBaru+', refresh halamannya ya');}
 };
 async function muatFotoProfil(){
