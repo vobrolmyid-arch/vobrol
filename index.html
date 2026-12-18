@@ -1235,7 +1235,7 @@ buatPc();
 await ambilMedia(video);
 var offer=await pc.createOffer();
 await pc.setLocalDescription(offer);
-kirimSinyal('offer',{sdp:pc.localDescription,video:video});
+kirimSinyal('offer',{sdp:pc.localDescription,video:video,foto:localStorage.getItem('fotoVobrol')||'',nama:localStorage.getItem('namaVobrolOnline')||''});
 }catch(e){alert('Kamera/mic belum diizinkan');tutupCall(false);}
 }
 async function terimaCall(){
@@ -1266,7 +1266,10 @@ if(p.jenis==='offer' && !pc){
 tawaranMasuk=p.data;
 kotakCall.style.display='block';
 document.getElementById('btnTerima').style.display='inline-block';
-document.getElementById('judulCall').textContent='Panggilan masuk';
+
+
+document.getElementById('judulCall').innerHTML=(tawaranMasuk.foto?'<img src="'+tawaranMasuk.foto+'" width="80" height="80" style="border-radius:50%;object-fit:cover"><br>':'')+'Panggilan masuk'+(tawaranMasuk.nama?' dari '+tawaranMasuk.nama:'');
+
 }
 if(p.jenis==='answer' && pc){
 await pc.setRemoteDescription(p.data);
