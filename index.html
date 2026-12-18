@@ -1919,6 +1919,12 @@ kodeBaru='';
 <span>📳 Getar</span>
 <input type="checkbox" id="setGetar" checked style="width:20px;height:20px">
 </div>
+<div style="margin-top:24px;border-top:1px solid #ddd;padding-top:20px">
+<div>👤 Ganti nama</div>
+<input id="setNama" placeholder="Nama baru" style="width:100%;padding:10px;margin-top:10px;box-sizing:border-box;border:1px solid #ccc;border-radius:8px">
+<button id="simpanNama" style="width:100%;padding:10px;margin-top:10px;background:#0a7cff;color:#fff;border:0;border-radius:8px">Simpan nama</button>
+<button onclick="logout()" style="width:100%;padding:10px;margin-top:20px;background:#e53935;color:#fff;border:0;border-radius:8px">🚪 Keluar akun</button>
+</div>
 </div>
 <script>
 (function(){
@@ -1932,6 +1938,14 @@ el.onchange=function(){localStorage.setItem(kunci,el.checked?'nyala':'mati');};
 }
 simpan('setSuara','vobrol_suara');
 simpan('setGetar','vobrol_getar');
+document.getElementById('simpanNama').onclick=async function(){
+var namaBaru=document.getElementById('setNama').value.trim();
+if(!namaBaru){alert('Isi nama barunya dulu');return;}
+var user=(await supabase.auth.getUser()).data.user;
+var hasil=await supabase.from('profiles').update({display_name:namaBaru}).eq('id',user.id);
+if(hasil.error){alert('Gagal: '+hasil.error.message);}
+else{alert('Nama diganti jadi '+namaBaru+', refresh halamannya ya');}
+};
 var gelap=document.getElementById('setGelap');
 gelap.checked=localStorage.getItem('vobrol_gelap')==='nyala';
 function pakaiGelap(){document.body.style.filter=gelap.checked?'invert(1) hue-rotate(180deg)':'';}
