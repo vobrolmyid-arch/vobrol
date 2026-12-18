@@ -1368,7 +1368,7 @@ var ch=klien.channel('vobrol-online',{config:{presence:{key:nama}}});
 ch.on('presence',{event:'sync'},function(){
 var st=ch.presenceState(),daftar=[];
 Object.keys(st).forEach(function(k){daftar.push(k);});
-kotak.innerHTML='<b>🟢 Online ('+daftar.length+')</b>'+daftar.map(function(n){var f=st[n][0].foto;return '<div>'+(f?'<span style="display:inline-block;width:36px;height:36px;border-radius:50%;background:url('+f+') center/cover;vertical-align:middle"></span> ':'🟢 ')+n+'</div>';}).join('');
+kotak.innerHTML='<b>🟢 Online ('+daftar.length+')</b>'+daftar.map(function(n){var f=st[n][0].foto;var g=f?'<img src="'+f+'" width="36" height="36" style="border-radius:50%;vertical-align:middle">':'🟢 ';return '<div>'+g+n+'</div>';}).join('');
 if(s==='SUBSCRIBED'){ch.track({nama:nama,foto:localStorage.getItem('fotoVobrol')||'',waktu:Date.now()});}
 });
 })();
