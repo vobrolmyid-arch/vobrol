@@ -1961,6 +1961,15 @@ var hasil=await supabase.from('profiles').update({display_name:namaBaru}).eq('id
 if(hasil.error){alert('Gagal: '+hasil.error.message);}
 else{alert('Nama diganti jadi '+namaBaru+', refresh halamannya ya');}
 };
+async function muatFotoProfil(){
+var user=(await supabase.auth.getUser()).data.user;
+if(!user)return;
+var p=await supabase.from('profiles').select('avatar_url,display_name').eq('id',user.id).single();
+if(p.data&&p.data.avatar_url)document.getElementById('fotoProfilPanel').src=p.data.avatar_url;
+if(p.data&&p.data.display_name)document.getElementById('setNama').value=p.data.display_name;
+}
+muatFotoProfil();
+document.getElementById('btnPengaturan').addEventListener('click',muatFotoProfil);
 var gelap=document.getElementById('setGelap');
 gelap.checked=localStorage.getItem('vobrol_gelap')==='nyala';
 function pakaiGelap(){document.body.style.filter=gelap.checked?'invert(1) hue-rotate(180deg)':'';}
