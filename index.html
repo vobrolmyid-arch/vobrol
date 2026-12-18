@@ -1368,8 +1368,7 @@ var ch=klien.channel('vobrol-online',{config:{presence:{key:nama}}});
 ch.on('presence',{event:'sync'},function(){
 var st=ch.presenceState(),daftar=[];
 Object.keys(st).forEach(function(k){daftar.push(k);});
-kotak.innerHTML='<b>🟢 Online ('+daftar.length+')</b>'+daftar.map(function(n){var f=st[n]&&st[n][0]&&st[n][0].foto;return '<div>'+(f?'<img src="'+f+'" style="width:36px!important;height:auto!important;max-width:36px!important;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px">':'🟢 ')+n+'</div>';}).join('');});
-ch.subscribe(function(s){
+kotak.innerHTML='<b>🟢 Online ('+daftar.length+')</b>'+daftar.map(function(n){var f=st[n]&&st[n][0]&&st[n][0].foto;return '<div>'+(f?'<span style="display:inline-block;width:36px;height:36px;overflow:hidden;border-radius:50%;vertical-align:middle;margin-right:6px"><img src="'+f+'" style="width:100%!important;height:100%!important;object-fit:cover"></span>':'🟢 ')+n+'</div>';}).join('');ch.subscribe(function(s){
 if(s==='SUBSCRIBED'){ch.track({nama:nama,foto:localStorage.getItem('fotoVobrol')||'',waktu:Date.now()});}
 });
 })();
