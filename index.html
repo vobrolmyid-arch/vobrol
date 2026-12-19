@@ -8,7 +8,7 @@
 <script>
 var sb=window.supabase.createClient("https://mtueblyhnrltrcbxjcsv.supabase.co","sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI");
 var app=document.getElementById('app'),user=null,toko=null,keranjang={};
-var LOGO=[STRIPPED 313 bytes];
+var LOGO='<'+'svg viewBox="0 0 100 100" fill="none"><path d="M78 22a38 38 0 1 0 4 34" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M22 78 L16 96 L40 86" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 30 L48 72 L82 24 L64 24 L48 52 L42 30 Z" fill="#fff"/></'+'svg>';
 function logo(cls){return '<div class="logo '+(cls||'')+'">'+LOGO+'<div class="nama">obrol</div></div>'}
 function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
