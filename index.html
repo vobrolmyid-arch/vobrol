@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vobrol — Dari Chat Jadi Order</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{margin:0;font-family:system-ui;background:#f4f7fb;color:#123}header{background:linear-gradient(135deg,#0b5ed7,#0aa37e);color:#fff;padding:22px}header b{font-size:30px}.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea,select{width:100%;box-sizing:border-box;padding:14px;margin:7px 0;border:1px solid #ccd;border-radius:12px;font-size:16px}button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-size:17px;font-weight:700}.hijau{background:#0aa37e}.abu{background:#e8eef7;color:#123}.merah{background:#e03131}.item{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.kecil{color:#678;font-size:14px}</style></head>
+<style>body{margin:0;font-family:system-ui;background:#f4f7fb;color:#123}header{background:linear-gradient(135deg,#0b5ed7,#0aa37e);color:#fff;padding:22px}header b{font-size:30px}.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea,select{width:100%;box-sizing:border-box;padding:14px;margin:7px 0;border:1px solid #ccd;border-radius:12px;font-size:16px}button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-size:17px;font-weight:700}.hijau{background:#0aa37e}.abu{background:#e8eef7;color:#123}.merah{background:#e03131}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.item img{width:64px;height:64px;object-fit:cover;border-radius:12px}.kecil{color:#678;font-size:14px}</style></head>
 <body><header><b>Vobrol</b><br>Dari Chat Jadi Order</header><div class="wrap" id="app">Memuat...</div>
 <script>
 var sb=window.supabase.createClient("https://mtueblyhnrltrcbxjcsv.supabase.co","sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI");
@@ -43,17 +43,27 @@ async function buatToko(){
 }
 async function dashboard(){
  var link=location.origin+location.pathname+'?toko='+toko.slug;
- var p=await sb.from('products').select('*').eq('store_id',toko.id).order('created_at',{ascending:false});
+ var p=await sb.from('products').select('*').eq('store_id',toko.id).eq('is_active',true).order('created_at',{ascending:false});
  var o=await sb.from('orders').select('*').eq('store_id',toko.id).order('created_at',{ascending:false});
  var omzet=(o.data||[]).reduce(function(a,x){return a+x.total},0);
  app.innerHTML='<div class="card"><h2>'+toko.name+'</h2><p class="kecil">Link toko:</p><input id="link" readonly value="'+link+'"><button class="abu" onclick="navigator.clipboard.writeText(document.getElementById(\'link\').value);alert(\'Link tersalin\')">Copy Link Toko</button><p>Order: <b>'+(o.data||[]).length+'</b> &nbsp; Omzet: <b>'+rp(omzet)+'</b></p></div>'
- +'<div class="card"><h3>Tambah Produk</h3><input id="pn" placeholder="Nama produk"><input id="ph" type="number" placeholder="Harga"><input id="ps" type="number" placeholder="Stok"><input id="pk" placeholder="Kategori"><button class="hijau" onclick="tambahProduk()">Tambah Produk</button>'
- +(p.data||[]).map(function(x){return '<div class="item"><span>'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="merah" style="width:auto;padding:8px 12px" onclick="hapusProduk(\''+x.id+'\')">Hapus</button></div>'}).join('')+'</div>'
+ +'<div class="card"><h3>Tambah Produk</h3><input id="pn" placeholder="Nama produk"><input id="ph" type="number" placeholder="Harga"><input id="ps" type="number" placeholder="Stok"><input id="pk" placeholder="Kategori"><label class="kecil">Foto produk</label><input id="pf" type="file" accept="image/*"><button class="hijau" onclick="tambahProduk()">Tambah Produk</button><p id="msg"></p>'
+ +(p.data||[]).map(function(x){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="merah" style="width:auto;padding:8px 12px" onclick="hapusProduk(\''+x.id+'\')">Hapus</button></div>'}).join('')+'</div>'
  +'<div class="card"><h3>Order Masuk</h3>'+((o.data||[]).map(function(x){return '<div class="item"><span><b>'+x.invoice+'</b><br>'+x.customer_name+' • '+rp(x.total)+'<br><small>'+x.status+' • '+x.payment_status+'</small></span><button style="width:auto;padding:8px 12px" onclick="maju(\''+x.id+'\',\''+x.status+'\')">Proses</button></div>'}).join('')||'<p class="kecil">Belum ada order.</p>')+'</div>'
  +'<button class="abu" onclick="keluar()">Keluar Akun</button>';
 }
 async function tambahProduk(){
- await sb.from('products').insert({store_id:toko.id,name:document.getElementById('pn').value,price:+document.getElementById('ph').value,stock:+document.getElementById('ps').value,category:document.getElementById('pk').value});
+ var foto='';
+ var f=document.getElementById('pf').files[0];
+ if(f){
+  document.getElementById('msg').innerText='Mengunggah foto...';
+  var nama=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9.]/g,'-');
+  var u=await sb.storage.from('store-assets').upload(nama,f);
+  if(u.error){document.getElementById('msg').innerText='Foto gagal: '+u.error.message;return}
+  foto=sb.storage.from('store-assets').getPublicUrl(nama).data.publicUrl;
+ }
+ var r=await sb.from('products').insert({store_id:toko.id,name:document.getElementById('pn').value,price:+document.getElementById('ph').value,stock:+document.getElementById('ps').value,category:document.getElementById('pk').value,photo_url:foto});
+ if(r.error){document.getElementById('msg').innerText='Gagal: '+r.error.message;return}
  dashboard();
 }
 async function hapusProduk(id){await sb.from('products').update({is_active:false}).eq('id',id);dashboard()}
@@ -69,7 +79,7 @@ async function tokoPublik(s){
  var p=await sb.from('products').select('*').eq('store_id',toko.id).eq('is_active',true);
  window.produk=p.data||[];
  app.innerHTML='<div class="card"><h2>'+toko.name+'</h2><p class="kecil">'+(toko.description||'')+'<br>'+(toko.address||'')+'</p></div><div class="card"><h3>Produk</h3>'
- +window.produk.map(function(x,i){return '<div class="item"><span>'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button style="width:auto;padding:8px 12px" onclick="tambahKeranjang('+i+')">+ Keranjang</button></div>'}).join('')
+ +window.produk.map(function(x,i){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button style="width:auto;padding:8px 12px" onclick="tambahKeranjang('+i+')">+ Keranjang</button></div>'}).join('')
  +'</div><div class="card"><h3>Keranjang</h3><div id="cart">Kosong</div><input id="cn" placeholder="Nama kamu"><input id="cw" placeholder="Nomor WA kamu"><textarea id="ca" placeholder="Alamat kirim"></textarea><button class="hijau" onclick="order()">Pesan Sekarang</button><p id="msg"></p></div>';
 }
 function tambahKeranjang(i){keranjang[i]=(keranjang[i]||0)+1;gambarCart()}
