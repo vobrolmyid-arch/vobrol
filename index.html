@@ -70,7 +70,7 @@ async function tokoPublik(s){
  var faq=await sb.from('store_faqs').select('*').eq('store_id',toko.id);
  window.produk=p.data||[];window.faq=faq.data||[];
  rangka('<div class="card"><h2>'+toko.name+'</h2><p class="kecil">'+(toko.description||'')+'<br>'+(toko.address||'')+'</p><button class="hijau" onclick="window.open(\'https://wa.me/'+toko.whatsapp+'\')">Chat WA Toko</button></div>'
- +'<div class="card"><h3>Tanya AI Toko</h3><input id="tanya" placeholder="Tulis pertanyaan"><button onclick="jawab()">Tanya</button><p id="jawaban"></p></div><div class="card"><h3>Cek Status Order</h3><input id="inv" placeholder="Nomor invoice, contoh VBR-123"><button onclick="cekStatus()">Cek Status</button><p id="hasilStatus"></p></div>'
++'<div class="card"><h3>Tanya AI Toko</h3><input id="tanya" placeholder="Tulis pertanyaan"><button onclick="jawab()">Tanya</button><p id="jawaban"></p></div><div class="card"><h3>Cek Status Order</h3><input id="inv" placeholder="Nomor invoice, contoh VBR-123"><button onclick="cekStatus()">Cek Status</button><p id="hasilStatus"></p></div>'
 
  +'<div class="card"><h3>Produk</h3>'
  +window.produk.map(function(x,i){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="kecilbtn" onclick="ubahQty('+i+',1)">+ Keranjang</button></div>'}).join('')
