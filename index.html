@@ -36,7 +36,7 @@ function bunyi(){try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,500
 async function cekOrderBaru(){if(!toko)return;var o=await sb.from('orders').select('id').eq('store_id',toko.id);var n=(o.data||[]).length;if(window.lastOrder!==undefined&&n>window.lastOrder){bunyi();alert('Order baru masuk!');dashboard()}window.lastOrder=n}
 function aktifkanNotif(){bunyi();alert('Bunyi notif aktif. Jangan tutup halaman ini ya.');if(window.notifTimer)clearInterval(window.notifTimer);window.notifTimer=setInterval(cekOrderBaru,10000)}
 async function dashboard(){
- var link=location.origin+location.pathname+'?toko='+toko.slug;
+ var p=await sb.from('products').select('*').eq('store_id',toko.id).order('created_at',{ascending:false});
  var p=await sb.from('products').select('*').eq('store_id',toko.id).eq('is_active',true).order('created_at',{ascending:false});
  window.produkDash=p.data||[];
  var o=await sb.from('orders').select('*').eq('store_id',toko.id).order('created_at',{ascending:false});
