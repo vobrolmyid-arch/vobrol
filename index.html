@@ -26,6 +26,7 @@ function depan(){
 function waJadiEmail(){var n=document.getElementById('wa').value.replace(/[^0-9]/g,'');if(n.startsWith('0'))n='62'+n.slice(1);return 'wa'+n+'@vobrol.my.id'}
 async function daftarWA(){var r=await sb.auth.signUp({email:waJadiEmail(),password:document.getElementById('sandi').value});if(r.error){document.getElementById('msg').innerText='Gagal daftar: '+r.error.message;return}if(r.data.session){mulai()}else{document.getElementById('msg').innerText='Akun dibuat, sekarang klik Masuk pakai WA.'}}
 async function masukWA(){var r=await sb.auth.signInWithPassword({email:waJadiEmail(),password:document.getElementById('sandi').value});if(r.error){document.getElementById('msg').innerText='Gagal masuk: '+r.error.message;return}mulai()}
+async function gantiSandi(){var s=document.getElementById('sandiBaru').value;if(s.length<6){alert('Kata sandi minimal 6 huruf/angka');return}var r=await sb.auth.updateUser({password:s});if(r.error){alert('Gagal: '+r.error.message);return}alert('Kata sandi baru tersimpan. Catat ya bro!')}
 function login(){rangka('<div class="card"><h2>Masuk Vobrol</h2><p class="kecil">Pakai nomor WA + kata sandi.</p><input id="wa" inputmode="tel" placeholder="Nomor WA, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><button class="hijau" onclick="masukWA()">Masuk pakai WA</button><button onclick="daftarWA()">Daftar Akun Baru</button><p id="msg"></p><hr><p class="kecil">Akun lama pakai email:</p><input id="email" type="email" placeholder="Email kamu"><button class="abu" onclick="kirimOtp()">Kirim Link Masuk ke Email</button><button class="abu" onclick="depan()">Kembali</button></div>')}
 async function kirimOtp(){var e=document.getElementById('email').value.trim();var r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin}});document.getElementById('msg').innerText=r.error?'Gagal: '+r.error.message:'Link terkirim, buka email terus klik Sign in ya.'}
 async function cekOtp(){mulai()}
@@ -50,6 +51,7 @@ async function dashboard(){
  +'<div class="card"><h3>Tambah Produk</h3><input id="pn" placeholder="Nama produk"><input id="ph" type="number" placeholder="Harga"><input id="ps" type="number" placeholder="Stok"><input id="pk" placeholder="Kategori"><label class="kecil">Foto produk</label><input id="pf" type="file" accept="image/*"><button class="hijau" onclick="tambahProduk()">Tambah Produk</button><p id="msg"></p>'
  +(p.data||[]).map(function(x){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="abu kecilbtn" onclick="editProduk(\''+x.id+'\')">Edit</button><button class="merah kecilbtn" onclick="hapusProduk(\''+x.id+'\')">Hapus</button></div>'}).join('')+'</div>'
  +'<div class="card"><h3>Order Masuk</h3>'+((o.data||[]).map(function(x){var b=(bayar.data||[]).find(function(y){return y.order_id==x.id});return '<div style="border-bottom:1px solid #eee;padding:12px 0"><b>'+x.invoice+'</b><br>'+x.customer_name+' • '+rp(x.total)+'<br><small>'+x.status+' • '+x.payment_status+'</small>'+(b&&b.proof_url?'<img class="bukti" src="'+b.proof_url+'"><button class="hijau" onclick="verif(\''+x.id+'\')">Verifikasi Lunas</button>':'')+'<button class="hijau" onclick="window.open(\'https://wa.me/'+x.customer_whatsapp+'\')">Chat WA Pelanggan</button><button onclick="maju(\''+x.id+'\',\''+x.status+'\')">Proses Order</button></div>'}).join('')||'<p class="kecil">Belum ada order.</p>')+'</div>'
+ +'<div class="card"><h3>Ganti Kata Sandi</h3><input id="sandiBaru" type="password" placeholder="Kata sandi baru, minimal 6"><button onclick="gantiSandi()">Simpan Kata Sandi Baru</button></div>'
  +'<button class="abu" onclick="keluar()">Keluar Akun</button>');
 }
 async function tambahFaq(){await sb.from('store_faqs').insert({store_id:toko.id,question:document.getElementById('fq').value,answer:document.getElementById('fa').value});dashboard()}
@@ -87,8 +89,4 @@ async function order(){
  window.orderId=r.data.id;window.orderTotal=total;
  var bank=toko.bank_info||{};
  document.getElementById('invoice').innerHTML='<div class="card"><h3>Invoice '+inv+'</h3><p>Total bayar: <b>'+rp(total)+'</b></p>'+(bank.bank?'<p>Transfer '+bank.bank+'<br><b>'+bank.rek+'</b><br>a.n. '+bank.atas+'</p>':'')+(bank.qris?'<img class="qr" src="'+bank.qris+'">':'')+'<label class="kecil">Upload bukti bayar</label><input id="bukti" type="file" accept="image/*"><button class="hijau" onclick="kirimBukti()">Kirim Bukti Bayar</button><p id="msgBukti"></p></div>';
- document.getElementById('invoice').scrollIntoView();
-}
-async function kirimBukti(){var f=document.getElementById('bukti').files[0];if(!f){alert('Pilih foto bukti dulu');return}try{var url=await uploadFoto(f);await sb.from('payments').insert({order_id:window.orderId,method:'transfer',amount:window.orderTotal,proof_url:url});document.getElementById('msgBukti').innerText='Bukti terkirim, tunggu verifikasi toko ya.'}catch(e){document.getElementById('msgBukti').innerText='Gagal: '+e.message}}
-mulai();
-</script><
+ document.getElementById('inv
