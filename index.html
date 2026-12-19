@@ -83,7 +83,7 @@ function gambarCart(){var total=0,html='';Object.keys(keranjang).forEach(functio
 async function order(){
  var items=Object.keys(keranjang).map(function(i){var x=window.produk[i];if(!x)return;;return{id:x.id,name:x.name,price:x.price,qty:keranjang[i],stock:x.stock}});
  if(!items.length){alert('Keranjang masih kosong');return}
- var total=items.reduce(function(a,x){return a+x.price*x.qty},0);
+var subtotal=items.reduce(function(a,x){return a+x.price*x.qty},0);var ongkir=10000;var total=subtotal+ongkir;
  var inv='VBR-'+Date.now();
  var r=await sb.from('orders').insert({store_id:toko.id,invoice:inv,access_token:Math.random().toString(36).slice(2),customer_name:document.getElementById('cn').value,customer_whatsapp:document.getElementById('cw').value,address:document.getElementById('ca').value,items:items,total:total}).select().single();
  if(r.error){document.getElementById('msg').innerText='Gagal: '+r.error.message;return}
