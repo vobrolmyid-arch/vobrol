@@ -66,7 +66,7 @@ async function tokoPublik(s){
  var r=await sb.from('stores').select('*').eq('slug',s).maybeSingle();
  if(!r.data){rangka('<div class="card">Toko tidak ditemukan.</div>');return}
  toko=r.data;
- var p=await sb.from('products').select('*').eq('store_id',toko.id).eq('is_active',true);
+ function jawab(){var t=document.getElementById('tanya').value.toLowerCase();var kata=t.split(/\s+/).filter(function(x){return x.length>2});var cocok=null,skor=0;window.faq.forEach(function(f){var s=0;kata.forEach(function(k){if((f.question+' '+f.answer).toLowerCase().includes(k))s++});if(s>skor){skor=s;cocok=f}});document.getElementById('jawaban').innerText=cocok?cocok.answer:'Maaf, belum ada jawaban. Chat WA toko aja ya.'} async function cekStatus(){var inv=document.getElementById('inv').value.trim();var r=await sb.from('orders').select('*').eq('invoice',inv).maybeSingle();document.getElementById('hasilStatus').innerHTML=r.data?'<b>'+r.data.invoice+'</b><br>Status: <b>'+r.data.status+'</b><br>Pembayaran: <b>'+r.data.payment_status+'</b><br>Total: <b>'+rp(r.data.total)+'</b>':'Invoice tidak ditemukan.'}
  var faq=await sb.from('store_faqs').select('*').eq('store_id',toko.id);
  window.produk=p.data||[];window.faq=faq.data||[];
  rangka('<div class="card"><h2>'+toko.name+'</h2><p class="kecil">'+(toko.description||'')+'<br>'+(toko.address||'')+'</p><button class="hijau" onclick="window.open(\'https://wa.me/'+toko.whatsapp+'\')">Chat WA Toko</button></div>'
