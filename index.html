@@ -63,14 +63,15 @@ async function hapusProduk(id){await sb.from('products').update({is_active:false
 async function maju(id,st){var next={baru:'diproses',diproses:'dikirim',dikirim:'selesai'}[st]||st;await sb.from('orders').update({status:next}).eq('id',id);dashboard()}
 async function keluar(){await sb.auth.signOut();location.reload()}
 async function tokoPublik(s){
- var r=await sb.from('stores').select('*').eq('slug',s).maybeSingle();
+ var r=await sb.from('stores').select('*').eq('slug',s).maybeSingle()
  if(!r.data){rangka('<div class="card">Toko tidak ditemukan.</div>');return}
  toko=r.data;
  function jawab(){var t=document.getElementById('tanya').value.toLowerCase();var kata=t.split(/\s+/).filter(function(x){return x.length>2});var cocok=null,skor=0;window.faq.forEach(function(f){var s=0;kata.forEach(function(k){if((f.question+' '+f.answer).toLowerCase().includes(k))s++});if(s>skor){skor=s;cocok=f}});document.getElementById('jawaban').innerText=cocok?cocok.answer:'Maaf, belum ada jawaban. Chat WA toko aja ya.'} async function cekStatus(){var inv=document.getElementById('inv').value.trim();var r=await sb.from('orders').select('*').eq('invoice',inv).maybeSingle();document.getElementById('hasilStatus').innerHTML=r.data?'<b>'+r.data.invoice+'</b><br>Status: <b>'+r.data.status+'</b><br>Pembayaran: <b>'+r.data.payment_status+'</b><br>Total: <b>'+rp(r.data.total)+'</b>':'Invoice tidak ditemukan.'}
  var faq=await sb.from('store_faqs').select('*').eq('store_id',toko.id);
  window.produk=p.data||[];window.faq=faq.data||[];
  rangka('<div class="card"><h2>'+toko.name+'</h2><p class="kecil">'+(toko.description||'')+'<br>'+(toko.address||'')+'</p><button class="hijau" onclick="window.open(\'https://wa.me/'+toko.whatsapp+'\')">Chat WA Toko</button></div>'
- +'<div class="card"><h3>Tanya AI Toko</h3><input id="tanya" placeholder="Tulis pertanyaan"><button onclick="jawab()">Tanya</button><p id="jawaban"></p></div>'
+ +'<div class="card"><h3>Tanya AI Toko</h3><input id="tanya" placeholder="Tulis pertanyaan"><button onclick="jawab()">Tanya</button><p id="jawaban"></p></div><div class="card"><h3>Cek Status Order</h3><input id="inv" placeholder="Nomor invoice, contoh VBR-123"><button onclick="cekStatus()">Cek Status</button><p id="hasilStatus"></p></div>'
+
  +'<div class="card"><h3>Produk</h3>'
  +window.produk.map(function(x,i){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="kecilbtn" onclick="ubahQty('+i+',1)">+ Keranjang</button></div>'}).join('')
  +'</div><div class="card"><h3>Keranjang</h3><div id="cart">Kosong</div><input id="cn" placeholder="Nama kamu"><input id="cw" placeholder="Nomor WA kamu"><textarea id="ca" placeholder="Alamat kirim"></textarea><button class="hijau" onclick="order()">Pesan Sekarang</button><p id="msg"></p></div><div id="invoice"></div>');
