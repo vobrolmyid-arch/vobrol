@@ -20,7 +20,7 @@ app.innerHTML=`
 <div style="min-height:100vh;background:linear-gradient(160deg,#0757d6,#0097a7);color:#fff;font-family:Arial,sans-serif;padding:20px;box-sizing:border-box">
   <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto">
     <div style="display:flex;align-items:center;gap:10px">
-      <div style="width:46px;height:46px;background:#fff;border-radius:50% 50% 50% 8px;color:#0757d6;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">V</div>
+     <svg width="54" height="54" viewBox="0 0 100 100"><path d="M82 30 A40 40 0 1 0 30 84 L16 90 L22 74" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M32 38 L46 68 Q50 76 57 66 L72 34 L60 34 L50 56 L42 38 Z" fill="#fff"/></svg>
       <div style="font-size:32px;font-weight:900">Vobrol</div>
     </div>
     <a href="#cekuntung" style="color:#fff;text-decoration:none;font-weight:700">Cek Untung</a>
@@ -47,7 +47,45 @@ app.innerHTML=`
     <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:16px 30px;font-size:18px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Cek Menu Saya</button>
   </div>
 
-  <p style="text-align:center;opacity:.9">Vobrol · Dari Obrolan Jadi Orderan</p>
+   <div style="max-width:1100px;margin:28px auto">
+    <h2 style="text-align:center;font-size:34px">Cara Kerjanya Gampang</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+      <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>1. Buat Toko</h3><p>Daftar, isi nama warung, menu, harga, dan foto.</p></div>
+      <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>2. Bagikan Link</h3><p>Kirim link toko ke WA pelanggan atau tempel QR di warung.</p></div>
+      <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>3. Order Masuk</h3><p>Pelanggan order, invoice meluncur ke WA, stok berkurang sendiri.</p></div>
+    </div>
+  </div>
+
+  <div style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto">
+    <h2 style="text-align:center">Contoh Order Masuk</h2>
+    <p>🍜 Mie Ayam Bakso x2 — Rp30.000</p>
+    <p>🧋 Es Teh x2 — Rp10.000</p>
+    <hr>
+    <p style="font-size:20px"><b>Total: Rp40.000</b></p>
+    <p>Status: <b style="color:#0097a7">Order Baru</b> · Invoice siap kirim ke WA</p>
+  </div>
+
+  <div style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto;text-align:center">
+    <h2>Harga Buat Warung</h2>
+    <p style="font-size:42px;font-weight:900;margin:8px">Rp49.000<span style="font-size:18px">/bulan</span></p>
+    <p>Coba gratis 14 hari. Nggak perlu kartu kredit.</p>
+    <p>3 bulan Rp129.000 · 1 tahun Rp490.000</p>
+    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:16px 30px;font-size:18px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Mulai Coba Gratis</button>
+  </div>
+
+  <div style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto">
+    <h2 style="text-align:center">Tanya Jawab</h2>
+    <p><b>Harus install dari Play Store?</b><br>Nggak. Vobrol dibuka dari link, bisa dipasang di layar utama HP.</p>
+    <p><b>Pelanggan harus daftar?</b><br>Nggak. Pelanggan tinggal buka link toko dan order.</p>
+    <p><b>Bayarnya gimana?</b><br>Bisa tunai, transfer, dan QRIS. Bukti bayar tercatat di aplikasi.</p>
+    <p><b>Kalau nggak cocok gimana?</b><br>Coba dulu 14 hari gratis, nggak wajib lanjut.</p>
+  </div>
+
+  <div style="text-align:center;margin:36px auto">
+    <h2 style="font-size:34px">Siap Bikin Warung Lebih Rapi?</h2>
+    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Coba Gratis Sekarang</button>
+  </div>
+
 </div>`;
 }
 
