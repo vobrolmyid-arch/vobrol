@@ -16,13 +16,41 @@ function rangka(isi){app.innerHTML='<header>'+logo('kecil2')+'</header><div clas
 async function uploadFoto(f){var nama=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9.]/g,'-');var u=await sb.storage.from('store-assets').upload(nama,f);if(u.error)throw u.error;return sb.storage.from('store-assets').getPublicUrl(nama).data.publicUrl}
 async function mulai(){var q=new URLSearchParams(location.search);if(q.get('toko'))return tokoPublik(q.get('toko'));var s=await sb.auth.getSession();user=s.data.session?s.data.session.user:null;if(!user)return depan();var r=await sb.from('stores').select('*').eq('owner_id',user.id).maybeSingle();toko=r.data;if(!toko)return onboarding();dashboard()}
 function depan(){
- app.innerHTML='<div class="depan"><div class="kotak"><span class="gelembungikon" style="right:0;top:52px">💬</span><span class="gelembungikon" style="left:0;bottom:120px">💬</span><div class="untuk">— UNTUK UMKM —</div>'+logo()
- +'<h1>Dari Chat <b>Jadi Order</b></h1><p><b>Vobrol — Dari Chat Jadi Order</b></p>'
- +'<div class="poin">• Pelanggan chat, order tercatat<br>• Invoice otomatis<br>• Tanpa install aplikasi</div>'
- +'<p style="margin-top:26px"><button class="kuning" onclick="login()">Coba Gratis → vobrol.my.id</button></p>'
- +'<p><button class="masuk" onclick="login()">Masuk</button></p>'
- +'<p>❤️ Karya Anak Bangsa</p></div></div>';
+app.innerHTML=`
+<div style="min-height:100vh;background:linear-gradient(160deg,#0757d6,#0097a7);color:#fff;font-family:Arial,sans-serif;padding:20px;box-sizing:border-box">
+  <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="width:46px;height:46px;background:#fff;border-radius:50% 50% 50% 8px;color:#0757d6;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900">V</div>
+      <div style="font-size:32px;font-weight:900">Vobrol</div>
+    </div>
+    <a href="#cekuntung" style="color:#fff;text-decoration:none;font-weight:700">Cek Untung</a>
+  </div>
+
+  <div style="max-width:900px;margin:70px auto;text-align:center">
+    <h1 style="font-size:52px;line-height:1.1;margin:0">Dari Obrolan<br>Jadi Orderan</h1>
+        <p style="font-size:20px;line-height:1.6">Toko online buat warung makan. Pelanggan order dari link, invoice meluncur ke WA, stok dan untung tercatat rapi.</p>
+    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer;margin:8px">Coba Gratis</button>
+    <button onclick="login()" style="background:#fff;border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:900;color:#0757d6;box-shadow:0 6px 0 #cfd8dc;cursor:pointer;margin:8px">Masuk</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:auto">
+    <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>🛒 Order Rapi</h3><p>Pelanggan pilih menu dari link toko, order masuk tercatat.</p></div>
+       <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>💬 Invoice WA</h3><p>Invoice langsung dikirim ke WA, nggak ngetik ulang.</p></div>
+    <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>📦 Stok Tercatat</h3><p>Stok berkurang otomatis tiap ada order.</p></div>
+  </div>
+
+  <div id="cekuntung" style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto;text-align:center">
+    <h2>Cek Untung Warung</h2>
+    <p>Harga jual Rp15.000 · Modal Rp11.000 · Untung Rp4.000</p>
+    <p style="font-weight:900;color:#f5a623;font-size:24px">WASPADA</p>
+    <p>Harga aman disarankan <b>Rp16.000</b>. Ketahui menu mana yang untung, mana yang bocor.</p>
+    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:16px 30px;font-size:18px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Cek Menu Saya</button>
+  </div>
+
+  <p style="text-align:center;opacity:.9">Vobrol · Dari Obrolan Jadi Orderan</p>
+</div>`;
 }
+
 function waJadiEmail(){var n=document.getElementById('wa').value.replace(/[^0-9]/g,'');if(n.startsWith('0'))n='62'+n.slice(1);return 'wa'+n+'@vobrol.my.id'}
 async function daftarWA(){var r=await sb.auth.signUp({email:waJadiEmail(),password:document.getElementById('sandi').value});if(r.error){document.getElementById('msg').innerText='Gagal daftar: '+r.error.message;return}if(r.data.session){mulai()}else{document.getElementById('msg').innerText='Akun dibuat, sekarang klik Masuk pakai WA.'}}
 async function masukWA(){var r=await sb.auth.signInWithPassword({email:waJadiEmail(),password:document.getElementById('sandi').value});if(r.error){document.getElementById('msg').innerText='Gagal masuk: '+r.error.message;return}mulai()}
