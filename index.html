@@ -1,166 +1,201 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vobrol — Dari Chat Jadi Order</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>body{margin:0;font-family:system-ui;background:#f4f7fb;color:#123}header{background:linear-gradient(135deg,#0b5ed7,#0aa37e);color:#fff;padding:16px 20px}.wrap{max-width:520px;margin:auto;padding:16px}.card{background:#fff;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 4px 18px #0001}input,textarea{width:100%;box-sizing:border-box;padding:14px;margin:7px 0;border:1px solid #ccd;border-radius:12px;font-size:16px}button{width:100%;padding:15px;margin:7px 0;border:0;border-radius:12px;background:#0b5ed7;color:#fff;font-size:17px;font-weight:700}.hijau{background:#0aa37e}.abu{background:#e8eef7;color:#123}.merah{background:#e03131}.kecilbtn{width:auto;padding:8px 14px}.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}.item img{width:64px;height:64px;object-fit:cover;border-radius:12px}.kecil{color:#678;font-size:14px}.qr{display:block;margin:12px auto;width:200px;height:200px}.bukti{width:100%;border-radius:12px;margin:8px 0}
-.depan{background:linear-gradient(140deg,#063fae 0%,#0b6fd6 45%,#0aa37e 100%);color:#fff;min-height:100vh;padding:34px 20px;box-sizing:border-box;text-align:center;position:relative;overflow:hidden}.depan .kotak{max-width:520px;margin:auto;position:relative}.untuk{letter-spacing:5px;font-size:15px}.depan h1{font-size:58px;line-height:1.08;margin:30px 0 20px;text-transform:uppercase;letter-spacing:1px}.depan h1 b{color:#ffc61a;display:block}.depan p{font-size:18px;line-height:1.6;margin:8px 0}.poin{font-size:18px;line-height:1.7}.kuning{background:#ffc61a;color:#111;border-radius:999px;padding:17px 28px;width:auto;min-width:300px;box-shadow:0 8px 24px #ffc61a66}.masuk{background:transparent;border:2px solid #fff;color:#fff;border-radius:999px;padding:13px 28px;width:auto;min-width:220px}.logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:26px;text-align:left}.logo svg{width:104px;height:104px;flex:none}.logo .nama{font-size:68px;font-weight:800;line-height:1}.logo .tag{font-size:21px;font-weight:700;margin-top:6px}.logo .tag b{color:#ffc61a}.logo.kecil2{justify-content:flex-start;margin:0;gap:8px}.logo.kecil2 svg{width:44px;height:44px}.logo.kecil2 .nama{font-size:32px}.logo.kecil2 .tag{display:none}.gelembungikon{position:absolute;background:#ffffff33;border-radius:14px;padding:8px 14px;font-size:22px}
-.logo{gap:0}.logo svg{width:155px;height:155px;margin-right:-12px}@media(max-width:520px){.logo svg{width:118px;height:118px;margin-right:-8px}.logo .nama{font-size:50px}.logo .tag{font-size:16px}.depan h1{font-size:44px}.kuning{min-width:260px}}</style></head>
-<body><div id="app">Memuat...</div>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vobrol - Dari Obrolan Jadi Orderan</title>
+<meta name="description" content="Vobrol membantu UMKM mengubah chat pembeli menjadi orderan yang tercatat rapi.">
+<meta name="theme-color" content="#0077ff">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(135deg,#0077ff 0%,#00a99d 55%,#8bc34a 100%);color:#fff}
+a{text-decoration:none}
+header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:rgba(0,119,255,.92);backdrop-filter:blur(8px);gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:900;color:#fff}
+.logo-icon{width:44px;height:44px;background:#fff;color:#0077ff;border-radius:50% 50% 50% 8px;display:grid;place-items:center;font-size:26px;font-weight:900}
+nav{display:flex;gap:24px;flex-wrap:wrap}
+nav a{color:#fff;font-weight:700;font-size:15px}
+.btn-masuk{background:#fff;color:#0077ff;border:0;padding:11px 26px;border-radius:24px;font-weight:900;cursor:pointer;font-size:15px}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+.hero{padding:56px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+.badge{display:inline-block;background:rgba(255,255,255,.22);padding:8px 15px;border-radius:20px;font-weight:700;font-size:13px;margin-bottom:20px}
+h1{font-size:66px;line-height:1.02;letter-spacing:-1px}
+h1 span{color:#ffeb00;display:block}
+.hero p{font-size:19px;line-height:1.65;margin:22px 0 28px;max-width:570px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:15px 27px;border-radius:28px;border:0;font-weight:900;font-size:16px;cursor:pointer;display:inline-block}
+.btn-kuning{background:#ffeb00;color:#111}
+.btn-putih{background:#fff;color:#0077ff}
+.cek{margin-top:20px;font-size:14px;line-height:2}
+.phone{width:305px;margin:auto;background:#111;border-radius:40px;padding:12px;box-shadow:0 26px 60px rgba(0,0,0,.35);transform:rotate(2deg)}
+.screen{background:#f4f7fb;color:#111;border-radius:31px;overflow:hidden;min-height:580px}
+.screen-head{background:#0077ff;color:#fff;padding:20px}
+.screen-head b{font-size:20px}
+.screen-head small{display:block;opacity:.92;margin-top:5px}
+.produk{margin:14px;background:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.06);gap:10px}
+.produk b{display:block;font-size:15px}
+.harga{color:#00a651;font-weight:900;margin-top:4px}
+.tambah{background:#0077ff;color:#fff;border:0;border-radius:18px;padding:8px 13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.chat{margin:14px;background:#dcf8c6;padding:13px;border-radius:14px 14px 4px 14px;font-size:14px;line-height:1.5}
+.chat2{margin:14px;background:#fff;padding:13px;border-radius:14px 14px 14px 4px;font-size:14px;line-height:1.5}
+.order{margin:14px;background:#0077ff;color:#fff;text-align:center;padding:15px;border-radius:14px;font-weight:900}
+section{padding:64px 0}
+.putih{background:#fff;color:#111}
+.abu{background:#f4f7fb;color:#111}
+h2{font-size:40px;text-align:center;margin-bottom:14px}
+.sub{text-align:center;color:#555;max-width:650px;margin:0 auto 36px;line-height:1.6;font-size:17px}
+.putih .sub,.abu .sub{color:#555}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;color:#111;border-radius:20px;padding:26px;box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.abu .card{box-shadow:none;border:1px solid #e5eaf1}
+.ikon{font-size:36px;margin-bottom:14px}
+.card h3{margin-bottom:10px;font-size:20px}
+.card p{line-height:1.6;color:#444}
+.nomor{width:44px;height:44px;border-radius:50%;background:#0077ff;color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;margin-bottom:14px}
+.harga-card{text-align:center}
+.harga-card .nominal{font-size:38px;font-weight:900;color:#0077ff;margin:14px 0}
+.harga-card ul{list-style:none;line-height:2.1;color:#444;margin-bottom:22px}
+.populer{outline:3px solid #ffeb00;transform:scale(1.03)}
+.tag{display:inline-block;background:#ffeb00;color:#111;font-weight:900;padding:6px 13px;border-radius:16px;font-size:12px}
+.final{text-align:center;padding:74px 0}
+.final h2{color:#fff}
+.final p{font-size:18px;line-height:1.65;max-width:620px;margin:0 auto 28px}
+footer{background:#063b73;padding:34px 0;text-align:center;line-height:2;font-size:14px}
+footer a{color:#fff;font-weight:700;margin:0 10px}
+@media(max-width:850px){
+nav{display:none}
+.hero{grid-template-columns:1fr;padding-top:34px}
+h1{font-size:45px}
+h2{font-size:32px}
+.grid{grid-template-columns:1fr}
+.populer{transform:none}
+.phone{width:100%;max-width:305px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#"><span class="logo-icon">V</span>Vobrol</a>
+  <nav>
+    <a href="#masalah">Masalah Penjual</a>
+    <a href="#kenapa">Kenapa Vobrol?</a>
+    <a href="#cara">Cara Kerja</a>
+    <a href="#harga">Harga</a>
+  </nav>
+  <button class="btn-masuk" onclick="masuk()">Masuk</button>
+</header>
+
+<div class="wrap">
+  <main class="hero">
+    <div>
+      <div class="badge">🇮🇩 Karya Anak Bangsa • Untuk UMKM Indonesia</div>
+      <h1>DARI OBROLAN <span>JADI ORDERAN</span></h1>
+      <p>Chat sama pembeli, langsung jadi orderan. Nggak perlu pindah-pindah aplikasi, nggak perlu catat manual, nggak ada lagi orderan kelewat.</p>
+      <div class="cta">
+        <button class="btn btn-kuning" onclick="masuk()">Mulai Jualan Gratis →</button>
+        <a class="btn btn-putih" href="#cara">Lihat Cara Kerja</a>
+      </div>
+      <div class="cek">✅ Gratis untuk mulai &nbsp; ✅ Tanpa install ribet &nbsp; ✅ Langsung dari HP</div>
+    </div>
+
+    <div class="phone">
+      <div class="screen">
+        <div class="screen-head"><b>🏪 Toko Andi</b><small>● Buka • Jakarta • Online</small></div>
+        <div class="produk"><div><b>☕ Kopi Susu Gula Aren</b><div class="harga">Rp15.000</div></div><button class="tambah" onclick="tambah(this)">+ Keranjang</button></div>
+        <div class="produk"><div><b>🍗 Nasi Ayam Geprek</b><div class="harga">Rp18.000</div></div><button class="tambah" onclick="tambah(this)">+ Keranjang</button></div>
+        <div class="produk"><div><b>🧋 Es Teh Manis</b><div class="harga">Rp5.000</div></div><button class="tambah" onclick="tambah(this)">+ Keranjang</button></div>
+        <div class="chat">Halo kak, mau pesan Kopi Susu 2 ya 🙏</div>
+        <div class="chat2">Siap kak, orderannya sudah tercatat ✅</div>
+        <div class="order">✅ Order Masuk • Rp30.000</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<section class="putih" id="masalah">
+  <div class="wrap">
+    <h2>Masalah Penjual 😩</h2>
+    <p class="sub">Jualan lewat chat itu rame, tapi kalau nggak tercatat rapi, yang ada malah pusing sendiri.</p>
+    <div class="grid">
+      <div class="card"><div class="ikon">💬</div><h3>Orderan Nyampur di Chat</h3><p>Chat pembeli, chat keluarga, chat grup jadi satu. Orderan gampang tenggelam.</p></div>
+      <div class="card"><div class="ikon">📝</div><h3>Capek Catat Manual</h3><p>Setiap order harus ditulis ulang di buku atau catatan HP. Makan waktu, rawan salah.</p></div>
+      <div class="card"><div class="ikon">😱</div><h3>Sering Kelewat</h3><p>Pembeli sudah pesan, penjual lupa bikin. Pembeli kecewa, penjual kehilangan uang.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="abu" id="kenapa">
+  <div class="wrap">
+    <h2>Kenapa Vobrol? 💙</h2>
+    <p class="sub">Vobrol dibuat khusus buat penjual kecil. Simpel, cepat, dan nggak bikin bingung.</p>
+    <div class="grid">
+      <div class="card"><div class="ikon">🛒</div><h3>Chat Langsung Jadi Order</h3><p>Pembeli pilih produk dari katalog toko, order langsung masuk dan tercatat.</p></div>
+      <div class="card"><div class="ikon">🏪</div><h3>Punya Toko Sendiri</h3><p>Atur nama toko, produk, harga, dan stok. Link toko tinggal dibagikan ke pembeli.</p></div>
+      <div class="card"><div class="ikon">📱</div><h3>Cukup dari HP</h3><p>Nggak perlu laptop, nggak perlu aplikasi berat. Semua jalan dari HP Pa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="putih" id="cara">
+  <div class="wrap">
+    <h2>Cara Kerja 🚀</h2>
+    <p class="sub">Tiga langkah aja, toko Pa langsung bisa terima orderan.</p>
+    <div class="grid">
+      <div class="card"><div class="nomor">1</div><h3>Buat Toko</h3><p>Daftar, kasih nama toko, masukin produk dan harga jualan Pa.</p></div>
+      <div class="card"><div class="nomor">2</div><h3>Bagikan Link</h3><p>Kirim link toko ke WhatsApp, status, atau media sosial Pa.</p></div>
+      <div class="card"><div class="nomor">3</div><h3>Terima Orderan</h3><p>Pembeli chat dan pesan, orderan masuk rapi. Tinggal dibuat dan dikirim.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="abu" id="harga">
+  <div class="wrap">
+    <h2>Harga 💰</h2>
+    <p class="sub">Mulai gratis dulu. Kalau toko sudah rame, baru naik kelas.</p>
+    <div class="grid">
+      <div class="card harga-card">
+        <h3>Gratis</h3><div class="nominal">Rp0</div>
+        <ul><li>✅ 1 toko</li><li>✅ Katalog produk</li><li>✅ Terima orderan</li><li>✅ Chat pembeli</li></ul>
+        <button class="btn btn-putih" style="border:2px solid #0077ff" onclick="masuk()">Mulai Gratis</button>
+      </div>
+      <div class="card harga-card populer">
+        <span class="tag">PALING LARIS</span>
+        <h3 style="margin-top:12px">UMKM Pro</h3><div class="nominal">Rp29rb<span style="font-size:15px;color:#666">/bulan</span></div>
+        <ul><li>✅ Semua fitur Gratis</li><li>✅ Produk lebih banyak</li><li>✅ Laporan penjualan</li><li>✅ Prioritas bantuan</li></ul>
+        <button class="btn btn-kuning" onclick="masuk()">Pilih Pro</button>
+      </div>
+      <div class="card harga-card">
+        <h3>Bisnis</h3><div class="nominal">Rp79rb<span style="font-size:15px;color:#666">/bulan</span></div>
+        <ul><li>✅ Semua fitur Pro</li><li>✅ Banyak cabang</li><li>✅ Banyak admin</li><li>✅ Laporan lengkap</li></ul>
+        <button class="btn btn-putih" style="border:2px solid #0077ff" onclick="masuk()">Pilih Bisnis</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap final">
+  <h2>Siap Ubah Obrolan Jadi Orderan? 🔥</h2>
+  <p>Buat toko Pa sekarang, bagikan linknya, dan biarin pembeli pesan dengan rapi.</p>
+  <button class="btn btn-kuning" onclick="masuk()">Mulai Jualan Gratis →</button>
+</div>
+
+<footer>
+  <div class="logo" style="justify-content:center"><span class="logo-icon">V</span>Vobrol</div>
+  <div><a href="#masalah">Masalah Penjual</a><a href="#kenapa">Kenapa Vobrol?</a><a href="#cara">Cara Kerja</a><a href="#harga">Harga</a></div>
+  <div>© 2026 Vobrol • Dari Obrolan Jadi Orderan • Karya Anak Bangsa 🇮🇩</div>
+</footer>
+
 <script>
-var sb=window.supabase.createClient("https://mtueblyhnrltrcbxjcsv.supabase.co","sb_publishable_M0hXmJCNZiFhiGH1jKGoDA_EbnFAgJI");
-var app=document.getElementById('app'),user=null,toko=null,keranjang=(function(){try{return json.parse(localstorage.getitem('keranjang'))||{}}catch(e){return{}}})();
-var LOGO='<'+'svg viewBox="0 0 256 256"><defs><linearGradient id="leftVGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#eef4fc"/><stop offset="85%" stop-color="#b8cce8"/><stop offset="100%" stop-color="#7fa1d4"/></linearGradient><linearGradient id="rightVGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f7faff"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs><path d="M197.5 68 C178.5 48.5 152 38 124 38 C68.5 38 24 81.5 24 136 C24 155 29.5 173 39.5 188 L28.5 224.5 C27.5 228 30.5 231 34 229.8 L73.5 216.5 C88.5 225.5 105.8 230.5 124 230.5 C179.5 230.5 224 187 224 132.5 C224 114.5 219 97.5 210 83 L196.5 96 C202.5 107 206 119.5 206 132.5 C206 177.2 169.2 213 124 213 C107.5 213 91.8 208.2 78.5 199.5 L74 196.5 L53 203.5 L59 183.5 L55.8 178.5 C46.8 166 42 151.5 42 136 C42 91.2 78.8 55.5 124 55.5 C146 55.5 166.5 63.8 182 78.5 Z" fill="#ffffff"/><path d="M74 96 L106 96 C113 96 118 100 122 108 L139 144 L119 178 C115 170 111 161 107 153 L74 96 Z" fill="url(#leftVGrad)"/><path d="M118 176 C122 183 131 183 136 175 L196 76 L172 76 C164 76 158 80 154 88 L124 143 L118 176 Z" fill="url(#rightVGrad)"/><path d="M107 153 C116 171 128 172 136 157 L128 177 C121 185 113 182 109 171 Z" fill="#e6effc" opacity="0.7"/></'+'svg>';
-function logo(cls){return '<div class="logo '+(cls||'')+'">'+LOGO+'<div><div class="nama">Vobrol</div><div class="tag">Dari Chat Jadi <b>Order</b></div></div></div>'}
-function rp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function rangka(isi){app.innerHTML='<header>'+logo('kecil2')+'</header><div class="wrap">'+isi+'</div>'}
-async function uploadFoto(f){var nama=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9.]/g,'-');var u=await sb.storage.from('store-assets').upload(nama,f);if(u.error)throw u.error;return sb.storage.from('store-assets').getPublicUrl(nama).data.publicUrl}
-async function mulai(){var q=new URLSearchParams(location.search);if(q.get('toko'))return tokoPublik(q.get('toko'));var s=await sb.auth.getSession();user=s.data.session?s.data.session.user:null;if(!user)return depan();var r=await sb.from('stores').select('*').eq('owner_id',user.id).maybeSingle();toko=r.data;if(!toko)return onboarding();dashboard()}
-function depan(){
-app.innerHTML=`
-<div style="min-height:100vh;background:linear-gradient(160deg,#0757d6,#0097a7);color:#fff;font-family:Arial,sans-serif;padding:20px;box-sizing:border-box">
-  <div style="display:flex;justify-content:space-between;align-items:center;max-width:1100px;margin:auto">
-    <div style="display:flex;align-items:center;gap:10px">
-    <div style="display:flex;align-items:center;gap:10px"><svg width="52" height="52" viewBox="0 0 100 100" style="flex:none"><circle cx="50" cy="47" r="36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-dasharray="202 24" transform="rotate(-38 50 47)"/><path d="M24 72 L16 94 L42 80 Z" fill="#fff"/><path d="M34 34 L50 64 L66 34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div style="font-size:32px;font-weight:900">Vobrol</div>
-    </div>
-    <a href="#cekuntung" style="color:#fff;text-decoration:none;font-weight:700">Cek Untung</a>
-  </div>
-    </div>
-
-  <div style="max-width:900px;margin:70px auto;text-align:center">
-    <h1 style="font-size:52px;line-height:1.1;margin:0">Dari Obrolan<br>Jadi Orderan</h1>
-        <p style="font-size:20px;line-height:1.6">Toko online buat warung makan. Pelanggan order dari link, invoice meluncur ke WA, stok dan untung tercatat rapi.</p>
-    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer;margin:8px">Coba Gratis</button>
-    <button onclick="login()" style="background:#fff;border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:900;color:#0757d6;box-shadow:0 6px 0 #cfd8dc;cursor:pointer;margin:8px">Masuk</button>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:1100px;margin:auto">
-    <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>🛒 Order Rapi</h3><p>Pelanggan pilih menu dari link toko, order masuk tercatat.</p></div>
-       <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>💬 Invoice WA</h3><p>Invoice langsung dikirim ke WA, nggak ngetik ulang.</p></div>
-    <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>📦 Stok Tercatat</h3><p>Stok berkurang otomatis tiap ada order.</p></div>
-  </div>
-
-  <div id="cekuntung" style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto;text-align:center">
-    <h2>Cek Untung Warung</h2>
-    <p>Harga jual Rp15.000 · Modal Rp11.000 · Untung Rp4.000</p>
-    <p style="font-weight:900;color:#f5a623;font-size:24px">WASPADA</p>
-    <p>Harga aman disarankan <b>Rp16.000</b>. Ketahui menu mana yang untung, mana yang bocor.</p>
-    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:16px 30px;font-size:18px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Cek Menu Saya</button>
-  </div>
-
-   <div style="max-width:1100px;margin:28px auto">
-    <h2 style="text-align:center;font-size:34px">Cara Kerjanya Gampang</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-      <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>1. Buat Toko</h3><p>Daftar, isi nama warung, menu, harga, dan foto.</p></div>
-      <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>2. Bagikan Link</h3><p>Kirim link toko ke WA pelanggan atau tempel QR di warung.</p></div>
-      <div style="background:#fff;color:#123;border-radius:20px;padding:22px"><h3>3. Order Masuk</h3><p>Pelanggan order, invoice meluncur ke WA, stok berkurang sendiri.</p></div>
-    </div>
-  </div>
-
-  <div style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto">
-    <h2 style="text-align:center">Contoh Order Masuk</h2>
-    <p>🍜 Mie Ayam Bakso x2 — Rp30.000</p>
-    <p>🧋 Es Teh x2 — Rp10.000</p>
-    <hr>
-    <p style="font-size:20px"><b>Total: Rp40.000</b></p>
-    <p>Status: <b style="color:#0097a7">Order Baru</b> · Invoice siap kirim ke WA</p>
-  </div>
-
-  <div style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto;text-align:center">
-    <h2>Harga Buat Warung</h2>
-    <p style="font-size:42px;font-weight:900;margin:8px">Rp49.000<span style="font-size:18px">/bulan</span></p>
-    <p>Coba gratis 14 hari. Nggak perlu kartu kredit.</p>
-    <p>3 bulan Rp129.000 · 1 tahun Rp490.000</p>
-    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:16px 30px;font-size:18px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Mulai Coba Gratis</button>
-  </div>
-
-  <div style="background:#fff;color:#123;border-radius:24px;padding:28px;max-width:760px;margin:28px auto">
-    <h2 style="text-align:center">Tanya Jawab</h2>
-    <p><b>Harus install dari Play Store?</b><br>Nggak. Vobrol dibuka dari link, bisa dipasang di layar utama HP.</p>
-    <p><b>Pelanggan harus daftar?</b><br>Nggak. Pelanggan tinggal buka link toko dan order.</p>
-    <p><b>Bayarnya gimana?</b><br>Bisa tunai, transfer, dan QRIS. Bukti bayar tercatat di aplikasi.</p>
-    <p><b>Kalau nggak cocok gimana?</b><br>Coba dulu 14 hari gratis, nggak wajib lanjut.</p>
-  </div>
-
-  <div style="text-align:center;margin:36px auto">
-    <h2 style="font-size:34px">Siap Bikin Warung Lebih Rapi?</h2>
-    <button onclick="login()" style="background:linear-gradient(#ffd54f,#f5a623);border:0;border-radius:16px;padding:18px 34px;font-size:20px;font-weight:900;box-shadow:0 6px 0 #b96a00;cursor:pointer">Coba Gratis Sekarang</button>
-  </div>
-
-</div>`;
+function masuk(){
+  alert('Masuk ke Vobrol');
+  // Pa: nanti ganti alert ini dengan fungsi login / buka app Vobrol
 }
-
-function waJadiEmail(){var n=document.getElementById('wa').value.replace(/[^0-9]/g,'');if(n.startsWith('0'))n='62'+n.slice(1);return 'wa'+n+'@vobrol.my.id'}
-async function daftarWA(){var r=await sb.auth.signUp({email:waJadiEmail(),password:document.getElementById('sandi').value});if(r.error){document.getElementById('msg').innerText='Gagal daftar: '+r.error.message;return}if(r.data.session){mulai()}else{document.getElementById('msg').innerText='Akun dibuat, sekarang klik Masuk pakai WA.'}}
-async function masukWA(){var r=await sb.auth.signInWithPassword({email:waJadiEmail(),password:document.getElementById('sandi').value});if(r.error){document.getElementById('msg').innerText='Gagal masuk: '+r.error.message;return}mulai()}
-async function editToko(){var r=await sb.from('stores').update({name:document.getElementById('en').value,whatsapp:document.getElementById('ew').value.replace(/[^0-9]/g,'').replace(/^0/,'62'),address:document.getElementById('ea').value,description:document.getElementById('ed').value}).eq('id',toko.id).select().single();if(r.error){alert('Gagal: '+r.error.message);return}toko=r.data;alert('Toko tersimpan');dashboard()} async function gantiSandi(){var s=document.getElementById('sandiBaru').value;if(s.length<6){alert('Kata sandi minimal 6 huruf/angka');return}var r=await sb.auth.updateUser({password:s});if(r.error){alert('Gagal: '+r.error.message);return}alert('Kata sandi baru tersimpan. Catat ya bro!')}
-function login(){rangka('<div class="card"><h2>Masuk Vobrol</h2><p class="kecil">Pakai nomor WA + kata sandi.</p><input id="wa" inputmode="tel" placeholder="Nomor WA, contoh 08123456789"><input id="sandi" type="password" placeholder="Kata sandi"><button class="hijau" onclick="masukWA()">Masuk pakai WA</button><button onclick="daftarWA()">Daftar Akun Baru</button><p id="msg"></p><hr><p class="kecil">Akun lama pakai email:</p><input id="email" type="email" placeholder="Email kamu"><button class="abu" onclick="kirimOtp()">Kirim Link Masuk ke Email</button><button class="abu" onclick="depan()">Kembali</button></div>')}
-async function kirimOtp(){var e=document.getElementById('email').value.trim();var r=await sb.auth.signInWithOtp({email:e,options:{emailRedirectTo:location.origin}});document.getElementById('msg').innerText=r.error?'Gagal: '+r.error.message:'Link terkirim, buka email terus klik Sign in ya.'}
-async function cekOtp(){mulai()}
-function onboarding(){rangka('<div class="card"><h2>Buat Toko</h2><input id="nama" placeholder="Nama toko"><input id="wa" placeholder="Nomor WA toko"><input id="alamat" placeholder="Alamat toko"><textarea id="desk" placeholder="Deskripsi toko"></textarea><button onclick="buatToko()">Simpan Toko</button><p id="msg"></p></div>')}
-async function buatToko(){var nama=document.getElementById('nama').value.trim();var r=await sb.from('stores').insert({owner_id:user.id,name:nama,slug:slug(nama)+'-'+Math.floor(Math.random()*999),whatsapp:document.getElementById('wa').value.trim(),address:document.getElementById('alamat').value.trim(),description:document.getElementById('desk').value.trim()}).select().single();if(r.error){document.getElementById('msg').innerText='Gagal: '+r.error.message;return}toko=r.data;dashboard()}
-function bunyi(){try{if(navigator.vibrate)navigator.vibrate([250,120,250,120,500])}catch(e){}try{var ctx=window.audioCtx||(window.audioCtx=new (window.AudioContext||window.webkitAudioContext)());[523,659,784,1047,784,1047].forEach(function(f,i){var o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ctx.destination);var t=ctx.currentTime+i*0.16;g.gain.setValueAtTime(0.25,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.35);o.start(t);o.stop(t+0.36)})}catch(e){}}
-async function cekOrderBaru(){if(!toko)return;var o=await sb.from('orders').select('id').eq('store_id',toko.id);var n=(o.data||[]).length;if(window.lastOrder!==undefined&&n>window.lastOrder){bunyi();alert('Order baru masuk!');dashboard()}window.lastOrder=n}
-function aktifkanNotif(){bunyi();alert('Bunyi notif aktif. Jangan tutup halaman ini ya.');if(window.notifTimer)clearInterval(window.notifTimer);window.notifTimer=setInterval(cekOrderBaru,10000)}
-async function dashboard(){
-var link=location.origin+location.pathname+'?toko='+toko.slug;
-var p=await sb.from('products').select('*').eq('store_id',toko.id);
- window.produkDash=p.data||[];
- var o=await sb.from('orders').select('*').eq('store_id',toko.id).order('created_at',{ascending:false});
- window.lastOrder=(o.data||[]).length;
- var bayar=await sb.from('payments').select('*').order('created_at',{ascending:false});
- var faq=await sb.from('store_faqs').select('*').eq('store_id',toko.id);
- var omzet=(o.data||[]).reduce(function(a,x){return a+x.total},0);
- var bank=toko.bank_info||{};
-rangka('<div class="card"><h2>'+toko.name+'</h2><input id="link" readonly value="'+link+'"><button class="abu" onclick="navigator.clipboard.writeText(document.getElementById(\'link\').value);alert(\'Link tersalin\')">Copy Link Toko</button><button class="hijau" onclick="window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Halo, belanja di \'+toko.name+\' yuk: \'+link))">Share Toko ke WA</button><button class="hijau" onclick="aktifkanNotif()">🔔 Aktifkan Bunyi Notif</button><img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(link)+'"><p>Order: <b>'+(o.data||[]).length+'</b> &nbsp; Omzet: <b>'+rp(omzet)+'</b></p></div>'
- +'<div class="card"><h3>Pembayaran Toko</h3><input id="bank" placeholder="Bank" value="'+(bank.bank||'')+'"><input id="rek" placeholder="Nomor rekening" value="'+(bank.rek||'')+'"><input id="atas" placeholder="Atas nama" value="'+(bank.atas||'')+'"><label class="kecil">Foto QRIS</label><input id="qris" type="file" accept="image/*">'+(bank.qris?'<img class="qr" src="'+bank.qris+'">':'')+'<button class="hijau" onclick="simpanBayar()">Simpan Pembayaran</button><p id="msgBayar"></p></div>'
- +'<div class="card"><h3>AI FAQ Toko</h3><input id="fq" placeholder="Pertanyaan"><textarea id="fa" placeholder="Jawaban"></textarea><button class="hijau" onclick="tambahFaq()">Tambah FAQ</button>'+(faq.data||[]).map(function(x){return '<div class="item"><span><b>'+x.question+'</b><br><small>'+x.answer+'</small></span></div>'}).join('')+'</div>'
- +'<div class="card"><h3>Tambah Produk</h3><input id="pn" placeholder="Nama produk"><input id="ph" type="number" placeholder="Harga"><input id="ps" type="number" placeholder="Stok"><input id="pk" placeholder="Kategori"><label class="kecil">Foto produk</label><input id="pf" type="file" accept="image/*"><button class="hijau" onclick="tambahProduk()">Tambah Produk</button><p id="msg"></p>'
- +(p.data||[]).map(function(x){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="abu kecilbtn" onclick="editProduk(\''+x.id+'\')">Edit</button><button class="merah kecilbtn" onclick="hapusProduk(\''+x.id+'\')">Hapus</button><button class="abu" onclick="toggleProduk(\''+x.id+'\','+x.is_active+')">'+(x.is_active?'Nonaktifkan':'Aktifkan')+'</button></div>'}).join('')+'</div>'
-+'<div class="card"><h3>Order Masuk</h3>'+((o.data||[]).map(function(x){var b=(bayar.data||[]).find(function(y){return y.order_id==x.id});return '<div style="border-bottom:1px solid #eee;padding:12px 0"><b>'+x.invoice+'</b><br>'+x.customer_name+' • '+rp(x.total)+'<br><small>'+x.status+' • '+x.payment_status+'</small>'+(b&&b.proof_url?'<img class="bukti" src="'+b.proof_url+'"><button class="hijau" onclick="verif(\''+x.id+'\')">Verifikasi Lunas</button>':'')+'<button class="hijau" onclick="window.open(\'https://wa.me/'+x.customer_whatsapp+'\')">Chat WA Pelanggan</button><button onclick="maju(\''+x.id+'\',\''+x.status+'\')">Proses Order</button><button class="abu" onclick="batal(\''+x.id+'\')">Batalkan Order</button></div>'}).join('')||'<p class="kecil">Belum ada order.</p>')+'</div>'
- +'<div class="card"><h3>Ganti Kata Sandi</h3><input id="sandiBaru" type="password" placeholder="Kata sandi baru, minimal 6"><button onclick="gantiSandi()">Simpan Kata Sandi Baru</button></div>'
-+'<div class="card"><h3>Edit Toko</h3><input id="en" value="'+toko.name+'"><input id="ew" value="'+toko.whatsapp+'" placeholder="Nomor WA asli"><input id="ea" value="'+(toko.address||'')+'" placeholder="Alamat"><textarea id="ed">'+(toko.description||'')+'</textarea><button class="hijau" onclick="editToko()">Simpan Toko</button></div><button class="abu" onclick="keluar()">Keluar Akun</button>');
+function tambah(btn){
+  btn.textContent='✅ Masuk';
+  setTimeout(function(){btn.textContent='+ Keranjang'},1500);
 }
-async function tambahFaq(){await sb.from('store_faqs').insert({store_id:toko.id,question:document.getElementById('fq').value,answer:document.getElementById('fa').value});dashboard()}
-async function simpanBayar(){var bank=toko.bank_info||{};var f=document.getElementById('qris').files[0];try{if(f)bank.qris=await uploadFoto(f)}catch(e){document.getElementById('msgBayar').innerText='QRIS gagal: '+e.message;return}bank.bank=document.getElementById('bank').value;bank.rek=document.getElementById('rek').value;bank.atas=document.getElementById('atas').value;var r=await sb.from('stores').update({bank_info:bank}).eq('id',toko.id).select().single();if(r.error){document.getElementById('msgBayar').innerText='Gagal: '+r.error.message;return}toko=r.data;alert('Pembayaran tersimpan');dashboard()}
-async function verif(id){await sb.from('orders').update({payment_status:'lunas'}).eq('id',id);dashboard()}
-async function tambahProduk(){var foto='';var f=document.getElementById('pf').files[0];try{if(f)foto=await uploadFoto(f)}catch(e){document.getElementById('msg').innerText='Foto gagal: '+e.message;return}var r=await sb.from('products').insert({store_id:toko.id,name:document.getElementById('pn').value,price:+document.getElementById('ph').value,stock:+document.getElementById('ps').value,category:document.getElementById('pk').value,photo_url:foto});if(r.error){document.getElementById('msg').innerText='Gagal: '+r.error.message;return}dashboard()}
-async function maju(id,st){var next={new:'processed',processed:'shipped',shipped:'done'}[st]||'done';await sb.from('orders').update({status:next}).eq('id',id);dashboard()} async function batal(id){if(!confirm('Batalkan order ini? Stok balik lagi.'))return;var it=await sb.from('order_items').select('*').eq('order_id',id);for(var x of (it.data||[])){var p=await sb.from('products').select('stock').eq('id',x.product_id).single();if(p.data)await sb.from('products').update({stock:p.data.stock+x.qty}).eq('id',x.product_id)}await sb.from('orders').update({status:'cancelled'}).eq('id',id);alert('Order dibatalkan, stok balik');dashboard()}
-async function hapusProduk(id){if(confirm('Hapus produk ini?')){await sb.from('products').delete().eq('id',id);dashboard()}} async function toggleProduk(id,aktif){await sb.from('products').update({is_active:!aktif}).eq('id',id);dashboard()}
-
-async function maju(id,st){var next={baru:'diproses',diproses:'dikirim',dikirim:'selesai'}[st]||st;await sb.from('orders').update({status:next}).eq('id',id);dashboard()}
-async function keluar(){await sb.auth.signOut();location.reload()}
-async function tokoPublik(s){
- var r=await sb.from('stores').select('*').eq('slug',s).maybeSingle()
- if(!r.data){rangka('<div class="card">Toko tidak ditemukan.</div>');return}
- toko=r.data;
- var p=await sb.from('products').select('*').eq('store_id',toko.id).eq('is_active',true);
- var faq=await sb.from('store_faqs').select('*').eq('store_id',toko.id);
- window.produk=p.data||[];window.faq=faq.data||[];
- rangka('<div class="card"><h2>'+toko.name+'</h2><p class="kecil">'+(toko.description||'')+'<br>'+(toko.address||'')+'</p><button class="hijau" onclick="window.open(\'https://wa.me/'+toko.whatsapp+'\')">Chat WA Toko</button></div>'
-+'<div class="card"><h3>Tanya AI Toko</h3><input id="tanya" placeholder="Tulis pertanyaan"><button onclick="jawab()">Tanya</button><p id="jawaban"></p></div><div class="card"><h3>Cek Status Order</h3><input id="inv" placeholder="Nomor invoice, contoh VBR-123"><button onclick="cekStatus()">Cek Status</button><p id="hasilStatus"></p></div>'
-
- +'<div class="card"><h3>Produk</h3>'
- +window.produk.map(function(x,i){return '<div class="item">'+(x.photo_url?'<img src="'+x.photo_url+'">':'')+'<span style="flex:1">'+x.name+'<br><small>'+rp(x.price)+' • stok '+x.stock+'</small></span><button class="kecilbtn" onclick="ubahQty('+i+',1)">+ Keranjang</button></div>'}).join('')
- +'</div><div class="card"><h3>Keranjang</h3><div id="cart">Kosong</div><input id="cn" placeholder="Nama kamu"><input id="cw" placeholder="Nomor WA kamu"><textarea id="ca" placeholder="Alamat kirim"></textarea><button class="hijau" onclick="order()">Pesan Sekarang</button><p id="msg"></p></div><div id="invoice"></div>');
-}
-function jawab(){var t=document.getElementById('tanya').value.toLowerCase();var kata=t.split(/\s+/).filter(function(x){return x.length>2});var cocok=null,skor=0;window.faq.forEach(function(f){var s=0;kata.forEach(function(k){if((f.question+' '+f.answer).toLowerCase().includes(k))s++});if(s>skor){skor=s;cocok=f}});document.getElementById('jawaban').innerText=cocok?cocok.answer:'Maaf, belum ada jawaban. Chat WA toko aja ya.'} async function cekStatus(){var inv=document.getElementById('inv').value.trim();var r=await sb.from('orders').select('*').eq('invoice',inv).maybeSingle();document.getElementById('hasilStatus').innerHTML=r.data?'<b>'+r.data.invoice+'</b><br>Status: <b>'+r.data.status+'</b><br>Pembayaran: <b>'+r.data.payment_status+'</b><br>Total: <b>'+rp(r.data.total)+'</b>':'Invoice tidak ditemukan.'}
-function ubahQty(i,d){var baru=(keranjang[i]||0)+d;if(d>0&&baru>window.produk[i].stock){alert('Stok tinggal '+window.produk[i].stock);return}keranjang[i]=baru;if(keranjang[i]<=0)delete keranjang[i];localStorage.setItem('keranjang',JSON.stringify(keranjang));gambarCart()}
-function gambarCart(){var total=0,html='';Object.keys(keranjang).forEach(function(i){var x=window.produk[i];if(!x)return;;total+=x.price*keranjang[i];html+='<div class="item"><span>'+x.name+'<br><small>'+rp(x.price)+'</small></span><span><button class="kecilbtn abu" onclick="ubahQty('+i+',-1)">-</button> <b>'+keranjang[i]+'</b> <button class="kecilbtn" onclick="ubahQty('+i+',1)">+</button></span><b>'+rp(x.price*keranjang[i])+'</b></div>'});document.getElementById('cart').innerHTML=(html||'Kosong')+'<p>Subtotal: '+rp(total)+'<br>Ongkir: Rp10.000<br>Total: <b>'+rp(total+10000)+'</b></p>'}
-async function order(){
- var items=Object.keys(keranjang).map(function(i){var x=window.produk[i];if(!x)return;;return{id:x.id,name:x.name,price:x.price,qty:keranjang[i],stock:x.stock}});
- if(!items.length){alert('Keranjang masih kosong');return}
-var subtotal=items.reduce(function(a,x){return a+x.price*x.qty},0);var ongkir=10000;var total=subtotal+ongkir;
- var inv='VBR-'+Date.now();
- var r=await sb.from('orders').insert({store_id:toko.id,invoice:inv,access_token:Math.random().toString(36).slice(2),customer_name:document.getElementById('cn').value,customer_whatsapp:document.getElementById('cw').value,address:document.getElementById('ca').value,items:items,total:total}).select().single();
- if(r.error){document.getElementById('msg').innerText='Gagal: '+r.error.message;return}
- for(var j=0;j<items.length;j++){await sb.from('products').update({stock:Math.max(0,items[j].stock-items[j].qty)}).eq('id',items[j].id)}
- window.orderId=r.data.id;window.orderTotal=total;
- var bank=toko.bank_info||{};
- document.getElementById('invoice').innerHTML='<div class="card"><h3>Invoice '+inv+'</h3><p>Total bayar: <b>'+rp(total)+'</b></p>'+(bank.bank?'<p>Transfer '+bank.bank+'<br><b>'+bank.rek+'</b><br>a.n. '+bank.atas+'</p>':'')+(bank.qris?'<img class="qr" src="'+bank.qris+'">':'')+'<label class="kecil">Ongkir: Rp10.000<br>upload bukti bayar</label><input id="bukti" type="file" accept="image/*"><button class="hijau" onclick="kirimBukti()">Kirim Bukti Bayar</button><button class="abu" onclick="window.print()">Cetak Invoice</button><p id="msgBukti"></p></div>';
-document.getElementById('invoice').innerHTML='<div class="card"><h3>Invoice '+inv+'</h3><p>Total bayar: <b>'+rp(total)+'</b></p>'+(bank.bank?'<p>Transfer '+bank.bank+'<br><b>'+bank.rek+'</b><br>a.n. '+bank.atas+'</p>':'')+(bank.qris?'<img class="qr" src="'+bank.qris+'">':'')+'<label class="kecil">Ongkir: Rp10.000<br>upload bukti bayar</label><input id="bukti" type="file" accept="image/*"><button class="hijau" onclick="kirimBukti()">Kirim Bukti Bayar</button><button class="abu" onclick="window.print()">Cetak Invoice</button><p id="msgBukti"></p></div>';
-document.getElementById('invoice').scrollIntoView();
-}
-async function kirimBukti(){var f=document.getElementById('bukti').files[0];if(!f){alert('Pilih foto bukti dulu');return}try{var url=await uploadFoto(f);await sb.from('payments').insert({order_id:window.orderId,method:'transfer',amount:window.orderTotal,proof_url:url});document.getElementById('msgBukti').innerText='Bukti terkirim, tunggu verifikasi toko ya.'}catch(e){document.getElementById('msgBukti').innerText='Gagal: '+e.message}}
-mulai();
-</script></body></html>
+</script>
+</body>
+</html>
