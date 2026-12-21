@@ -15,7 +15,7 @@ function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-
 function rangka(isi){app.innerHTML='<header>'+logo('kecil2')+'</header><div class="wrap">'+isi+'</div>'}
 async function uploadFoto(f){var nama=Date.now()+'-'+f.name.replace(/[^a-zA-Z0-9.]/g,'-');var u=await sb.storage.from('store-assets').upload(nama,f);if(u.error)throw u.error;return sb.storage.from('store-assets').getPublicUrl(nama).data.publicUrl}
 async function mulai(){var q=new URLSearchParams(location.search);if(q.get('toko'))return tokoPublik(q.get('toko'));var s=await sb.auth.getSession();user=s.data.session?s.data.session.user:null;if(!user)return depan();var r=await sb.from('stores').select('*').eq('owner_id',user.id).maybeSingle();toko=r.data;if(!toko)return onboarding();dashboard()}
-function depan(){
+function depan(){login();return;
  app.innerHTML='<div class="depan"><div class="kotak"><span class="gelembungikon" style="right:0;top:52px">💬</span><span class="gelembungikon" style="left:0;bottom:120px">💬</span><div class="untuk">— UNTUK UMKM —</div>'+logo()
  +'<h1>Dari Chat <b>Jadi Order</b></h1><p><b>Vobrol — Dari Chat Jadi Order</b></p>'
  +'<div class="poin">• Pelanggan chat, order tercatat<br>• Invoice otomatis<br>• Tanpa install aplikasi</div>'
