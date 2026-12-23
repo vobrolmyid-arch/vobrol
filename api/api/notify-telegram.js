@@ -1,0 +1,20 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  const d = req.body || {};
+  const teks =
+    '🔔 Pendaftaran Trial Vobrol\n' +
+    'Nama: ' + (d.nama || '-') + '\n' +
+    'Warung: ' + (d.warung || '-') + '\n' +
+    'WA: ' + (d.wa || '-') + '\n' +
+    'Paket: ' + (d.paket || '-');
+  const r = await fetch(
+    'https://api.telegram.org/bot' + process.env.TELEGRAM_BOT_TOKEN + '/sendMessage',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: process.env.TELEGRAM_CHAT_ID, text: teks })
+    }
+  );
+  const hasil = await r.json();
+  return res.status(hasil.ok ? 200 : 500).json({ ok: hasil.ok });
+}
