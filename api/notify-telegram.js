@@ -21,5 +21,5 @@ module.exports = async (req, res) => {
     }
   );
   const hasil = await r.json();
-  return res.status(hasil.ok ? 200 : 500).json({ ok: hasil.ok });
+  return res.status(200).json({ ok: hasil.ok, alasan: hasil.description || '' });
 };
